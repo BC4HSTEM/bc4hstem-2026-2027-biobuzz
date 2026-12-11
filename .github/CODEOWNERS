@@ -1,0 +1,13 @@
+# Who is asked to review automatically. (Merging is controlled separately by branch protection:
+# main -> hbostic, soulreverie; bots/*/main -> ftc14169beta, hbostic, soulreverie.)
+
+# Robot code: bot lead + maintainers
+/TeamCode/              @ftc14169beta @hbostic @soulreverie
+
+# Shared infrastructure: maintainers
+/.github/               @hbostic @soulreverie
+/lab                    @hbostic @soulreverie
+/lab-config.gradle      @hbostic @soulreverie
+/*.gradle               @hbostic @soulreverie
+/gradle.properties      @hbostic @soulreverie
+/FtcRobotController/    @hbostic @soulreverie
