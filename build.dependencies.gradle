@@ -1,4 +1,9 @@
 repositories {
+    // Season libraries: Pedro Pathing + Ivy, FTC Dashboard, Panels
+    maven { url = 'https://maven.brott.dev/' }
+    maven { url = 'https://repo.dairy.foundation/releases/' }
+    maven { url = 'https://mymaven.bylazar.com/releases' }
+
     mavenCentral()
     google() // Needed for androidx
 }
@@ -13,5 +18,12 @@ dependencies {
     implementation 'org.firstinspires.ftc:FtcCommon:12.0.0'
     implementation 'org.firstinspires.ftc:Vision:12.0.0'
     implementation 'androidx.appcompat:appcompat:1.2.0'
+
+    // ---- Season libraries (keep versions in sync with lab/ simulator expectations) ----
+    implementation 'com.pedropathing:revhub:3.0.2'          // Pedro Pathing 3 follower + REV hub drivetrains/localizers
+    implementation 'com.pedropathing:tuning:1.0.3'          // Pedro tuning OpModes
+    implementation 'com.pedropathing.ivy:pedro:1.1.1'       // Ivy command scheduler
+    implementation 'com.acmerobotics.dashboard:dashboard:0.6.0'  // FTC Dashboard  -> http://192.168.43.1:8080/dash
+    implementation 'com.bylazar:fullpanels:1.0.20'          // Panels           -> http://192.168.43.1:8001
 }
 
