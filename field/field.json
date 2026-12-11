@@ -1,0 +1,83 @@
+{
+  "$schema": "../lab/profiles/field.schema.json",
+  "game": "BioBuzz 2026-2027",
+  "ballName": "pollen",
+  "ballDiameterIn": 5.0,
+  "ballMassG": 75.0,
+  "ballColor": "#f6c945",
+  "notes": "PRACTICE LAYOUT, not the official BioBuzz field: three rows of three on each side. Replace with the real starting positions from the game manual (Pedro inches, 0-144).",
+  "balls": [
+    {
+      "x": 18,
+      "y": 36
+    },
+    {
+      "x": 23.5,
+      "y": 36
+    },
+    {
+      "x": 29,
+      "y": 36
+    },
+    {
+      "x": 115,
+      "y": 36
+    },
+    {
+      "x": 120.5,
+      "y": 36
+    },
+    {
+      "x": 126,
+      "y": 36
+    },
+    {
+      "x": 18,
+      "y": 60
+    },
+    {
+      "x": 23.5,
+      "y": 60
+    },
+    {
+      "x": 29,
+      "y": 60
+    },
+    {
+      "x": 115,
+      "y": 60
+    },
+    {
+      "x": 120.5,
+      "y": 60
+    },
+    {
+      "x": 126,
+      "y": 60
+    },
+    {
+      "x": 18,
+      "y": 84
+    },
+    {
+      "x": 23.5,
+      "y": 84
+    },
+    {
+      "x": 29,
+      "y": 84
+    },
+    {
+      "x": 115,
+      "y": 84
+    },
+    {
+      "x": 120.5,
+      "y": 84
+    },
+    {
+      "x": 126,
+      "y": 84
+    }
+  ]
+}
