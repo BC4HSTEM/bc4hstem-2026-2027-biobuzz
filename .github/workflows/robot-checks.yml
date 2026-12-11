@@ -39,6 +39,9 @@ jobs:
       - name: Compile robot code for the simulator
         run: ./gradlew :Simulation:compileJava --console=plain
 
+      - name: Robot profiles
+        run: ./gradlew -q :Simulation:validateProfiles --console=plain
+
       - name: Simulator compatibility report
         run: ./gradlew -q :Simulation:compatibilityReport --console=plain >> "$GITHUB_STEP_SUMMARY"
 

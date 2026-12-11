@@ -1,0 +1,25 @@
+{
+  "$schema": "../lab/profiles/robot-profile.schema.json",
+  "id": "green",
+  "name": "Green Bot",
+  "color": "#3ddc97",
+  "season": "2026-2027 BioBuzz",
+  "notes": "Hardware names must match TeamCode and the Driver Hub configuration. Motor models marked 'check' are best guesses: confirm them on the real robot.",
+  "drivetrain": {
+    "type": "mecanum",
+    "motorType": "Gobilda192",
+    "motors": {
+      "frontLeft": "frontLeft",
+      "frontRight": "frontRight",
+      "backLeft": "backLeft",
+      "backRight": "backRight"
+    }
+  },
+  "localizer": { "type": "pinpoint", "name": "odo" },
+  "mechanisms": [
+    { "type": "motor", "name": "intake", "motorType": "Gobilda192", "notes": "check: real intake motor" },
+    { "type": "motor", "name": "launcher", "motorType": "RevUltraPlanetaryOneToOne", "notes": "flywheel; TeleOp 1150 ticks/s, auto 1800 ticks/s (6000 RPM bare = 2800 ticks/s max). check: real motor" },
+    { "type": "crservo", "name": "windMill", "notes": "feeder" },
+    { "type": "servo", "name": "pusher" }
+  ]
+}

@@ -18,6 +18,17 @@ main                                   shared code, simulator wiring, CI     ←
 5. **PARTY commits:** start each commit message with the step letter and the area, e.g. `R(intake): widen roller gap to 4 cm`. Add `Problem:`, `Did:`, `Result:` and `Next:` lines. `Y` commits explain the 5 Whys.
 6. **CI must pass** before merging. It checks that the robot APK builds and that the simulator compiles.
 
+## Who can merge
+| Branch | Needs | Who can merge |
+|---|---|---|
+| `main` | PR + 1 approval + robot checks passing | @hbostic, @soulreverie |
+| `bots/<bot>/main` | PR + 1 approval + robot checks passing | @ftc14169beta (lead, all bots), @hbostic, @soulreverie |
+| `bots/<bot>/feature/*` and other branches | nothing | anyone |
+
+The rules apply to admins too: nobody pushes straight to `main` or `bots/<bot>/main`.
+Only the people above can create a new `bots/<bot>/main`, for example when a yellow bot joins.
+`.github/CODEOWNERS` asks the right reviewers automatically.
+
 ## Branch names
 | Kind | Pattern | Example |
 |---|---|---|
