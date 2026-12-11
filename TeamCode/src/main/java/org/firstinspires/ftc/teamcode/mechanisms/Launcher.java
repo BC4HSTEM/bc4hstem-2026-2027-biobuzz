@@ -24,8 +24,9 @@ public class Launcher {
     public static int LAUNCHER_MIN_VELOCITY = 1100;
     public static int LAUNCHER_AUTO_TARGET_VELOCITY = 3200;
     public static int LAUNCHER_AUTO_MIN_VELOCITY = 3150;
-    private int target_velocity = LAUNCHER_TARGET_VELOCITY;
-    private int min_velocity = LAUNCHER_MIN_VELOCITY;
+    // false = TeleOp speeds, true = auto speeds (see setAutoVelocity). The speeds are read from the
+    // constants every loop, so changing them in FTC Dashboard takes effect right away.
+    private boolean useAutoVelocity = false;
 
 
     private boolean on = false;
@@ -65,16 +66,24 @@ public class Launcher {
     public double getVelocity() {
         return launcher.getVelocity();
     }
+    public double getTargetVelocity() {
+        return useAutoVelocity ? LAUNCHER_AUTO_TARGET_VELOCITY : LAUNCHER_TARGET_VELOCITY;
+    }
+
     public double getMinVelocity() {
-        return LAUNCHER_MIN_VELOCITY;
+        return useAutoVelocity ? LAUNCHER_AUTO_MIN_VELOCITY : LAUNCHER_MIN_VELOCITY;
     }
 
     public boolean atTargetVelocity(){
         return getVelocity() > getMinVelocity();
     }
+    /**
+     * Use the LAUNCHER_AUTO_* speeds instead of the TeleOp ones. Until Dec 2026 this method had no
+     * effect (the speeds it set were never read), so autos have always shot at TeleOp speed. The
+     * autos' calls are commented out to keep that proven behaviour; uncomment one to try auto speeds.
+     */
     public void setAutoVelocity(){
-        target_velocity = LAUNCHER_AUTO_TARGET_VELOCITY;
-        min_velocity = LAUNCHER_AUTO_MIN_VELOCITY;
+        useAutoVelocity = true;
     }
 
 
@@ -86,13 +95,13 @@ public class Launcher {
     public Command periodic() {
         return infinite(() -> {
             if (mode == Launcher.Mode.ON) {
-                setVelocity(LAUNCHER_TARGET_VELOCITY);
+                setVelocity(getTargetVelocity());
             } else {
                 setVelocity(0);
             }
 
             //telemetry.addData("Launcher Velocity", getVelocity());
-            //telemetry.addData("Launcher Target", LAUNCHER_TARGET_VELOCITY);
+            //telemetry.addData("Launcher Target", getTargetVelocity());
 
         });
     }

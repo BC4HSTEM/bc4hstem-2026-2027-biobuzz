@@ -62,7 +62,8 @@ public class BlueAutoPath1 extends RobotOpMode {
     @Override
     public void init() {
         super.init();
-      robot.launcher.setAutoVelocity();
+      // Auto speeds off: autos shoot at TeleOp speed, which works on the field. See Launcher.setAutoVelocity().
+      // robot.launcher.setAutoVelocity();
 
         robot.launcher.on().schedule();
         //make sure pusher is up
