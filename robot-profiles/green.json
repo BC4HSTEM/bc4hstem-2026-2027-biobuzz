@@ -40,6 +40,12 @@
     {
       "type": "servo",
       "name": "pusher"
+    },
+    {
+      "type": "motor",
+      "name": "turretMotor",
+      "motorType": "Gobilda192",
+      "notes": "turret: 537.7 ticks/rev motor, 4:1 gearing, limits -135..135 deg (Turrent.java)"
     }
   ]
 }
