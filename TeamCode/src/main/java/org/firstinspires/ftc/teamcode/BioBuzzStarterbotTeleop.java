@@ -64,11 +64,11 @@ public class BioBuzzStarterbotTeleop  extends OpMode {
          * to 'get' must correspond to the names assigned during the robot configuration
          * step.
          */
-        leftDrive = hardwareMap.get(DcMotor.class, "left_drive"); // port 0
-        rightDrive = hardwareMap.get(DcMotor.class, "right_drive"); // port 1
+        leftDrive = hardwareMap.get(DcMotor.class, "backLeft"); // port 0
+        rightDrive = hardwareMap.get(DcMotor.class, "backRight"); // port 1
         intake = hardwareMap.get(DcMotor.class, "intake"); // port 3
         launcher = hardwareMap.get(DcMotorEx.class, "launcher"); // port 2
-        windmillServo = hardwareMap.get(CRServo.class, "windmill"); // servo 2
+        windmillServo = hardwareMap.get(CRServo.class, "windMill"); // servo 2
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo"); // servo 1
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo"); // servo 0
 
