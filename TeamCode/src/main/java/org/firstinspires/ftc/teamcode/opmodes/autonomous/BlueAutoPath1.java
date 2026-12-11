@@ -54,7 +54,12 @@ public class BlueAutoPath1 extends RobotOpMode {
                 // robot.pusher.pusherDown(),
                 //path 2
                 robot.drivetrain.followPath(path2()),
-                robot.drivetrain.followPath(path3())
+                robot.drivetrain.followPath(path3()),
+                instant(() -> {
+                    org.firstinspires.ftc.teamcode.globals.Path.getInstance().setFinalAutoPose(robot.drivetrain.follower.pose());
+
+
+                })
 
         );
     }

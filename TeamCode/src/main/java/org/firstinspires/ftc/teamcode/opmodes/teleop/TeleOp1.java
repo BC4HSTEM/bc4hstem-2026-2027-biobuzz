@@ -5,6 +5,8 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.globals.Alliance;
+import org.firstinspires.ftc.teamcode.globals.Path;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
 
@@ -16,7 +18,24 @@ public class TeleOp1 extends RobotOpMode {
     @Override
     public void init() {
         super.init();
+
+        if(Path.getInstance().getFinalAutoPose()!= null){
+            robot.drivetrain.follower.setPose(Path.getInstance().getFinalAutoPose());
+
+
+        }
+        else{
+            robot.drivetrain.follower.setPose(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED ? Path.getInstance().getRedStartPose(): Path.getInstance().getBlueStartPose() );
+        }
+
+
+
+
+
+        robot.drivetrain.follower.setPose(Path.getInstance().getFinalAutoPose());
     }
+
+
 
     @Override
     public void start(){

@@ -61,11 +61,20 @@ public class RedAutoPath1 extends RobotOpMode {
                 //path 2
                 robot.drivetrain.followPath(path2()),
                 robot.drivetrain.followPath(path3()),
-                robot.drivetrain.followPath(path4())
+                robot.drivetrain.followPath(path4()),
+                           //might not need this iin the future
+                instant(() -> {
+                    org.firstinspires.ftc.teamcode.globals.Path.getInstance().setFinalAutoPose(robot.drivetrain.follower.pose());
 
 
-
+                 })
         );
+
+
+
+
+
+
     }
 
     @Override
