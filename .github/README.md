@@ -10,6 +10,7 @@ Robot code for the **BIOBUZZ** season, built on FIRST's FTC SDK **12.0**, with P
 3. **Switch to your robot's branch:** `bots/mentors/main`, `bots/green/main` or `bots/orange/main`. Then make a feature branch from it (see [branching](../docs/branching.md)).
 4. **Run it:**
    - 🖥️ **Simulate Robot:** choose it in the run menu, then ▶ to run or 🐞 to debug. It opens on your branch's robot, built from `robot-profiles/<bot>.json`.
+   - 🛠️ **Robot Workbench:** edit your robot's profile (motors, names, odometry) with a live drawing, then save and simulate.
    - 🤖 **TeamCode:** the normal robot app. Deploy only when you're connected to *your* robot's Control Hub and it's safe.
 
 ## How we work
