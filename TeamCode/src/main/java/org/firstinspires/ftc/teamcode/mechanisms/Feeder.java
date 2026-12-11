@@ -73,7 +73,7 @@ public class Feeder {
                     break;
             }
 
-            telemetry.addData("Windmill Is On?", feeder.getPower());
+            //telemetry.addData("Windmill Is On?", feeder.getPower());
 
         });
     }

@@ -22,7 +22,7 @@ public class Pusher {
     private Servo pusher = null;
 
     public static double upPosition = 0.86;
-    public static double downPosition = 0.07;
+    public static double downPosition = 0.17;
 
     private Pusher.Mode mode = Mode.UP;
 
@@ -52,11 +52,11 @@ public class Pusher {
                 case UP:
 
                     pusher.setPosition(upPosition);
-                    telemetry.addData("Up was pressed", pusher.getPosition());
+                    //telemetry.addData("Up was pressed", pusher.getPosition());
                     break;
                 case DOWN:
                     pusher.setPosition(downPosition);
-                    telemetry.addData("Down was pressed", pusher.getPosition());
+                    //telemetry.addData("Down was pressed", pusher.getPosition());
                     break;
             }
 

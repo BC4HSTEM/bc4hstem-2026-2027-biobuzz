@@ -15,47 +15,55 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
-@Autonomous(name = "Red Auto 1")
+@Autonomous (name = "RedAutoPath1")
 public class RedAutoPath1 extends RobotOpMode {
 
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59.3417, 9.6709, 90);
-    private final Pose path1 = poseFactory.of(59.3417, 19.2915, 90);
-    private final Pose point2Start = poseFactory.of(59.3417, 19.2915, 90);
-    private final Pose point2 = poseFactory.of(27.9636, 44., 141.7815);
-    private final Pose point3Start = poseFactory.of(27.9636,44.,0);
-    private final Pose point3 = poseFactory.of(22.1011, 86.1452,-6);
-
+    private final Pose start = poseFactory.of(58.924, 3.8229, 90);
+    private final Pose path1 = poseFactory.of(59.924,9.0576,90);
+    private final Pose point2Start = poseFactory.of(59.924,9.0576, 90);
+    //private final Pose point2Start = poseFactory.of(59.3417, 19.2915, 90);
+    private final Pose point2 = poseFactory.of(59.3417, 19.2915, 90);
+    private final Pose point3Start = poseFactory.of(59.3417, 19.2915, 90);
+    //private final Pose point3Start = poseFactory.of(27.9636, 44., 141.7815);
+    private final Pose point3 = poseFactory.of(27.9636,44.,0);
+    private final Pose point4Start = poseFactory.of(27.9636,44.,0);
+    //private final Pose point4Start = poseFactory.of(22.1011, 86.1452,-6);
+    private final Pose point4 = poseFactory.of(22.1011,86.1452,-6);
 
     public static double shotsWaitTime = 4000; //ms
 
     public Command autoRoutine() {
 
+        robot.launcher.on().schedule();
+        //make sure pusher is up
+        robot.pusher.pusherUp().schedule();
+
         return sequential(
 
-                //path 1
 
 
+                //path1
+
+                robot.drivetrain.followPath(path1()),
                 waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
-                /*waitUntil(robot.launcher::atTargetVelocity).then(instant(() -> {
-                    robot.feeder.on().schedule();
-                    waitMs(shotsWaitTime).schedule();
-                    robot.launcher.off().schedule();
-
-                }))*/
                 waitMs(shotsWaitTime), //wait until all 4 shots fired
                 robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
                 robot.feeder.off(),
-               // robot.pusher.pusherDown(),
+                robot.pusher.pusherDown(),
                 //path 2
                 robot.drivetrain.followPath(path2()),
-                robot.drivetrain.followPath(path3())
+                robot.drivetrain.followPath(path3()),
+                robot.drivetrain.followPath(path4())
+
+
 
         );
     }
@@ -65,10 +73,6 @@ public class RedAutoPath1 extends RobotOpMode {
         super.init();
 
         robot.launcher.setAutoVelocity();
-
-        robot.launcher.on().schedule();
-        //make sure pusher is up
-        robot.pusher.pusherUp().schedule();
 
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
@@ -109,5 +113,8 @@ public class RedAutoPath1 extends RobotOpMode {
 
     public Path path3() {
         return Paths.line(point3Start,point3).linear(point3Start,point3);
+    }
+    public Path path4(){
+        return Paths.line(point4Start,point4).linear(point4Start,point4);
     }
 }

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -7,8 +8,11 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
- @TeleOp
-public class BioBuzzStarterbotTeleop  extends OpMode {
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+@TeleOp(name="Basic: Orange Bot", group="Iterative OpMode")
+ @Config
+public class BioBuzzOrangeBot extends OpMode {
 
 // TO DO LIST
 // Reverse driving direction
@@ -21,26 +25,29 @@ public class BioBuzzStarterbotTeleop  extends OpMode {
 
 
     // Declare OpMode members.
-    private DcMotor leftDrive = null;
+    private ElapsedTime runtime = new ElapsedTime();
+     private DcMotor leftDrive = null;
     private DcMotor rightDrive = null;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
+     private boolean isSpining = false;
 
-    /*
+
+     /*
      * These two variables are used to control the velocity of the launcher motor.
      * They are both in encoder ticks per second. The motors we use in the FIRST Tech Challenge
      * have encoders with a resolution of 28 ticks per revolution. We can convert this to RPM
-     * by dividing the value by 28, to get to revolutions per second, before multiplying by 60
+     * by dividing the value by 28, to get to revolutions per second, before multiplying by 60 y
      * to get revolutions per minute.
      * We pass the target velocity variable to our motor to set the goal. We use the min velocity
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1250;
-    public final int LAUNCHER_MIN_VELOCITY = 1200;
+    public static int LAUNCHER_TARGET_VELOCITY = 1250;
+    public static int LAUNCHER_MIN_VELOCITY = 1200;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -236,6 +243,9 @@ public class BioBuzzStarterbotTeleop  extends OpMode {
         if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(1);
             intakePower += 0.5;
+            //Add Left and Right Intake servo added to set power.
+            leftIntakeServo.setPower(1);
+            rightIntakeServo.setPower(1);
         } else {
             windmillServo.setPower(0);
         }

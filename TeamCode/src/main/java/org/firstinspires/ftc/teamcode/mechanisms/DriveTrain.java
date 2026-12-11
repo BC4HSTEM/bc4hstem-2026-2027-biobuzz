@@ -38,7 +38,7 @@ public class DriveTrain {
                 strafe,
                 turn
         );
-        follower.update();
+        update();
     }
 
     public Pose pose() {
@@ -71,9 +71,9 @@ public class DriveTrain {
         return infinite(() -> {
             follower.update();
 
-            telemetry.addData("Current X", follower.pose().x());
-            telemetry.addData("Current Y", follower.pose().y());
-            telemetry.addData("Current Heading", Math.toDegrees(follower.pose().heading()));
+            //telemetry.addData("Current X", follower.pose().x());
+            //telemetry.addData("Current Y", follower.pose().y());
+            //telemetry.addData("Current Heading", Math.toDegrees(follower.pose().heading()));
 
         });
     }
