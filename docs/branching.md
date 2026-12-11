@@ -1,0 +1,30 @@
+# Branching and pull requests
+
+```
+main                                   shared code, simulator wiring, CI     ← maintainers merge
+ ├─ bots/mentors/main                  the mentor bot's code                 ← bot leads + maintainers merge
+ │    └─ bots/mentors/feature/<feature>
+ ├─ bots/green/main
+ │    └─ bots/green/feature/<feature>
+ └─ bots/orange/main
+      └─ bots/orange/feature/<feature>
+```
+
+## Rules
+1. **Nobody pushes directly** to `main` or any `bots/<bot>/main`. Every change arrives through a **pull request (PR)**.
+2. **Robot work:** branch from your robot's main, for example `bots/green/feature/intake-rollers`, then open a PR back into `bots/green/main`.
+3. **Shared work** (helpers every robot uses, simulator setup, CI): branch from `main` and open a PR into `main`. After it merges, each robot pulls it in with a PR from `main` into `bots/<bot>/main`.
+4. **Changes flow down:** `main → bots/<bot>/main → features`. Robot-only code never goes up into `main`. If something proves useful to every robot, rebuild it as a shared change.
+5. **PARTY commits:** start each commit message with the step letter and the area, e.g. `R(intake): widen roller gap to 4 cm`. Add `Problem:`, `Did:`, `Result:` and `Next:` lines. `Y` commits explain the 5 Whys.
+6. **CI must pass** before merging. It checks that the robot APK builds and that the simulator compiles.
+
+## Branch names
+| Kind | Pattern | Example |
+|---|---|---|
+| Shared | `<type>/<topic>` off `main` | `ci/season-checks`, `docs/season-setup` |
+| Robot main | `bots/<bot>/main` | `bots/orange/main` |
+| Robot feature | `bots/<bot>/feature/<feature>` | `bots/mentors/feature/shooter` |
+
+Use lowercase and dashes, with no spaces. Git treats `Shooter` and `shooter` as different names, so stick to lowercase.
+
+> A step-by-step SourceTree guide (with screenshots) is coming in Step 6 of the platform plan.
