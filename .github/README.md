@@ -9,7 +9,7 @@ Robot code for the **BIOBUZZ** season, built on FIRST's FTC SDK **12.0**, with P
 2. **Open the folder in Android Studio** and wait for Gradle sync. The first sync downloads everything, including the simulator's JDK.
 3. **Switch to your robot's branch:** `bots/mentors/main`, `bots/green/main` or `bots/orange/main`. Then make a feature branch from it (see [branching](../docs/branching.md)).
 4. **Run it:**
-   - 🖥️ **Simulate Robot:** choose it in the run menu, then ▶ to run or 🐞 to debug.
+   - 🖥️ **Simulate Robot:** choose it in the run menu, then ▶ to run or 🐞 to debug. It opens on your branch's robot, built from `robot-profiles/<bot>.json`.
    - 🤖 **TeamCode:** the normal robot app. Deploy only when you're connected to *your* robot's Control Hub and it's safe.
 
 ## How we work
@@ -19,6 +19,7 @@ Robot code for the **BIOBUZZ** season, built on FIRST's FTC SDK **12.0**, with P
 
 ## Docs
 - [Branching and pull requests](../docs/branching.md)
+- [Robot profiles](../lab/docs/robot-profiles.md): how the simulator knows your robot's motors and servos
 - [Simulator compatibility](../docs/simulation-compatibility.md): which OpModes run in the simulator
 - [New-season runbook](../docs/season-setup.md): how this repo was created, and how to create next season's
 - FTC SDK documentation: [README.md](../README.md) (FIRST's own)
