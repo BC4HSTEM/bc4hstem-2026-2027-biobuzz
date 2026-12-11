@@ -22,8 +22,8 @@ public class Launcher {
 
     public static int LAUNCHER_TARGET_VELOCITY = 1150;
     public static int LAUNCHER_MIN_VELOCITY = 1100;
-    public static int LAUNCHER_AUTO_TARGET_VELOCITY = 1800;
-    public static int LAUNCHER_AUTO_MIN_VELOCITY = 1700;
+    public static int LAUNCHER_AUTO_TARGET_VELOCITY = 3200;
+    public static int LAUNCHER_AUTO_MIN_VELOCITY = 3150;
     private int target_velocity = LAUNCHER_TARGET_VELOCITY;
     private int min_velocity = LAUNCHER_MIN_VELOCITY;
 
@@ -91,8 +91,8 @@ public class Launcher {
                 setVelocity(0);
             }
 
-            telemetry.addData("Launcher Velocity", getVelocity());
-            telemetry.addData("Launcher Target", LAUNCHER_TARGET_VELOCITY);
+            //telemetry.addData("Launcher Velocity", getVelocity());
+            //telemetry.addData("Launcher Target", LAUNCHER_TARGET_VELOCITY);
 
         });
     }
