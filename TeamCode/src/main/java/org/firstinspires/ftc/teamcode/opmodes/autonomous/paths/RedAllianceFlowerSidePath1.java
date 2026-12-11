@@ -48,7 +48,9 @@ public class RedAllianceFlowerSidePath1 {
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
 
-        robot.launcher.setAutoVelocity();
+        // Auto speeds off: autos shoot at TeleOp speed, which works on the field. See Launcher.setAutoVelocity().
+
+        // robot.launcher.setAutoVelocity();
 
         robot.launcher.on().schedule();
         //make sure pusher is up
