@@ -47,5 +47,20 @@
       "type": "servo",
       "name": "pusher"
     }
-  ]
+  ],
+  "balls": {
+    "capacity": 4,
+    "preload": 4,
+    "intake": "intake",
+    "intakeSide": "front",
+    "intakeWidthIn": 12.0,
+    "feeder": "windMill",
+    "degreesPerBall": 90.0,
+    "gate": "pusher",
+    "gateOpenAbove": 0.5,
+    "launcher": "launcher",
+    "launchSide": "front",
+    "launchAngleDeg": 45.0,
+    "launchHeightIn": 12.0
+  }
 }
