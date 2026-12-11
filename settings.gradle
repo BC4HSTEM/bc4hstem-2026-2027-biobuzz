@@ -20,3 +20,18 @@ if (file('lab/simulation/build.gradle').exists()) {
     include ':Simulation'
     project(':Simulation').projectDir = file('lab/simulation')
 }
+
+// ---- Partytime lab: keep lab/ in step with the branch ------------------------------------------
+// Without this, switching branches leaves lab/ at the old version, and SourceTree offers it as a
+// change to commit, which quietly rolls the simulator back. With submodule.recurse, checkout and
+// pull update lab/ automatically. Set once per clone, on the first Gradle sync.
+if (file('.git').exists()) {
+    def current = providers.exec {
+        commandLine 'git', 'config', '--get', 'submodule.recurse'
+        ignoreExitValue = true
+    }.standardOutput.asText.get().trim()
+    if (current != 'true') {
+        providers.exec { commandLine 'git', 'config', 'submodule.recurse', 'true'; ignoreExitValue = true }.result.get()
+        println 'Partytime lab: turned on git submodule.recurse so lab/ follows branch switches and pulls.'
+    }
+}
