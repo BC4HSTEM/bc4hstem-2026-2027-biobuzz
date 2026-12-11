@@ -1,0 +1,48 @@
+name: Robot checks
+
+# Runs on every PR and on the long-lived branches. Never deploys to a robot.
+on:
+  pull_request:
+  push:
+    branches: [main, 'bots/*/main']
+  workflow_dispatch:
+
+jobs:
+  checks:
+    name: APK + simulator
+    runs-on: ubuntu-latest   # case-sensitive file system: catches Shooter.java vs shooter.java mistakes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build robot APK
+        run: ./gradlew :TeamCode:assembleDebug --console=plain
+
+      - name: APK contains no simulator code
+        run: |
+          apk=TeamCode/build/outputs/apk/debug/TeamCode-debug.apk
+          mkdir -p apkcheck && unzip -q -o "$apk" 'classes*.dex' -d apkcheck
+          bad=0
+          for p in virtual_robot javafx org/bc4hstem/lab com/studiohartman/jamepad org/dyn4j; do
+            n=$(cat apkcheck/classes*.dex | strings | grep -c "L$p/" || true)
+            echo "$p: $n"; [ "$n" -eq 0 ] || bad=1
+          done
+          [ $bad -eq 0 ] || { echo "::error::Simulator classes found in the robot APK"; exit 1; }
+
+      - name: Compile robot code for the simulator
+        run: ./gradlew :Simulation:compileJava --console=plain
+
+      - name: Simulator compatibility report
+        run: ./gradlew -q :Simulation:compatibilityReport --console=plain >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatibility-report
+          path: lab/simulation/build/reports/lab/compatibility.md
