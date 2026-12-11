@@ -39,11 +39,13 @@ git submodule add https://github.com/BC4HSTEM/virtual-robot-partytime-lab.git la
 git submodule update --init --recursive
 ```
 - `settings.gradle`: add the foojay `plugins {}` block, then include `:Simulation` only when `lab/` exists (copy it from this repo).
-- `gradle.properties`: `lab.teamCodeDir=TeamCode/src/main/java`
+- `gradle.properties`: `lab.teamCodeDir=TeamCode/src/main/java` and `lab.defaultProfile=<first robot>`
+- `robot-profiles/<bot>.json`: one per robot, with the hardware names from the Driver Hub configuration (see [robot profiles](../lab/docs/robot-profiles.md)). Last season's files are a good start.
 - `lab-config.gradle`: files the simulator can't compile, each with a reason. Start with the Pedro tuning files.
 - `.gitignore`: replace `.idea/` with `.idea/*` and `!.idea/runConfigurations/`, then copy `.idea/runConfigurations/*.xml`.
 - **Check:**
   - `./gradlew :Simulation:compileJava`
+  - `./gradlew :Simulation:validateProfiles`
   - `./gradlew :Simulation:compatibilityReport`, saved to `docs/simulation-compatibility.md`
   - The APK must contain no simulator classes (CI checks this).
 
@@ -54,7 +56,7 @@ gh repo create BC4HSTEM/<name> --public --source . --remote origin --push
 Public repos on the Free plan support rulesets. Copy `.github/` (README, PR template, workflows), then add the rulesets (see [branching](branching.md)).
 
 ## 7. Robot branches
-For each robot: `git checkout -b bots/<bot>/main main`, import that robot's code (step 4 method), push. Recreate in-progress features as `bots/<bot>/feature/<feature>` and open PRs.
+For each robot: `git checkout -b bots/<bot>/main main`, import that robot's code (step 4 method), set `lab.defaultProfile=<bot>` in `gradle.properties`, push. Recreate in-progress features as `bots/<bot>/feature/<feature>` and open PRs.
 
 ## 8. Pulling FIRST SDK updates mid-season
 ```bash
