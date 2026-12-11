@@ -1,0 +1,3 @@
+[submodule "lab"]
+	path = lab
+	url = https://github.com/BC4HSTEM/virtual-robot-partytime-lab.git

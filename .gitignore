@@ -41,7 +41,9 @@ captures/
 
 # IntelliJ
 *.iml
-.idea/
+.idea/*
+# Shared run configurations (Simulate Robot, ...) are committed
+!.idea/runConfigurations/
 
 # For Mac users
 .DS_Store

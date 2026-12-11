@@ -6,5 +6,17 @@ pluginManagement {
     }
 }
 
+plugins {
+    // Partytime lab: downloads the simulator's desktop JDK automatically.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 include ':FtcRobotController'
 include ':TeamCode'
+
+// ---- Partytime lab: desktop simulator (BC4HSTEM/virtual-robot-partytime-lab) --------------------
+// Optional: if the lab/ submodule isn't checked out, robot builds still work.
+if (file('lab/simulation/build.gradle').exists()) {
+    include ':Simulation'
+    project(':Simulation').projectDir = file('lab/simulation')
+}

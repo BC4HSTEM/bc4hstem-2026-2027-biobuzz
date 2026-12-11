@@ -1,0 +1,11 @@
+// Partytime lab: season-specific simulator settings for bc4hstem-2026-2027-biobuzz.
+//
+// Files the desktop simulator cannot compile, and why. Everything else in TeamCode is compiled
+// for the simulator automatically. Run `./gradlew :Simulation:compatibilityReport` to see which
+// OpModes are simulated.
+ext.labTeamCodeExcludes = [
+    'org/firstinspires/ftc/teamcode/pedro/Tuning.java':
+        'Pedro tuning menu uses com.pedropathing:tuning (Android-only). Tune on the real robot.',
+    'org/firstinspires/ftc/teamcode/pedro/procedures/**':
+        'Pedro tuning procedures use com.pedropathing:tuning (Android-only). Tune on the real robot.',
+]
