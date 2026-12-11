@@ -11,6 +11,7 @@ Robot code for the **BIOBUZZ** season, built on FIRST's FTC SDK **12.0**, with P
 4. **Run it:**
    - 🖥️ **Simulate Robot:** choose it in the run menu, then ▶ to run or 🐞 to debug. It opens on your branch's robot, built from `robot-profiles/<bot>.json`.
    - 🛠️ **Robot Workbench:** edit your robot's profile (motors, names, odometry) with a live drawing, then save and simulate.
+   - 📊 **Dashboards:** while the simulator runs, open FTC Dashboard at http://localhost:8080/dash and Panels at http://localhost:8001. Telemetry, live tuning (`@Config`, `@Configurable`) and INIT/START/STOP work like on the robot.
    - 🤖 **TeamCode:** the normal robot app. Deploy only when you're connected to *your* robot's Control Hub and it's safe.
 
 ## How we work
@@ -21,6 +22,7 @@ Robot code for the **BIOBUZZ** season, built on FIRST's FTC SDK **12.0**, with P
 ## Docs
 - [Branching and pull requests](../docs/branching.md)
 - [Robot profiles](../lab/docs/robot-profiles.md): how the simulator knows your robot's motors and servos
+- [Dashboards](../lab/docs/dashboards.md): FTC Dashboard and Panels in the simulator
 - [Simulator compatibility](../docs/simulation-compatibility.md): which OpModes run in the simulator
 - [New-season runbook](../docs/season-setup.md): how this repo was created, and how to create next season's
 - FTC SDK documentation: [README.md](../README.md) (FIRST's own)
