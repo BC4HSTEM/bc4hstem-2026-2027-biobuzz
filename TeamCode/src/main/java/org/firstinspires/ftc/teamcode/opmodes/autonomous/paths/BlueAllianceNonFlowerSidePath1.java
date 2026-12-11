@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.autonomous.paths;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -55,7 +56,11 @@ public class BlueAllianceNonFlowerSidePath1 {
                 robot.drivetrain.followPath(path1()),
 
                 //path 2
-                robot.drivetrain.followPath(path2())
+                robot.drivetrain.followPath(path2()),
+
+                instant(() -> {
+                    org.firstinspires.ftc.teamcode.globals.Path.getInstance().setFinalAutoPose(robot.drivetrain.follower.pose());
+                })
 
         );
     }
