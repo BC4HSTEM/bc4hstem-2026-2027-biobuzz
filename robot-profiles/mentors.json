@@ -27,10 +27,16 @@
       "notes": "check: real intake motor"
     },
     {
-      "type": "motor",
+      "type": "flywheel",
       "name": "launcher",
       "motorType": "RevUltraPlanetaryOneToOne",
-      "notes": "flywheel; TeleOp 1150 ticks/s, auto 1800 ticks/s (6000 RPM bare = 2800 ticks/s max). check: real motor"
+      "flywheel": {
+        "gearRatio": 1.0,
+        "wheelDiameterMm": 96.0,
+        "wheelMassG": 150.0,
+        "ballMassG": 75.0
+      },
+      "notes": "Autos and TeleOp both run at 1150 ticks/s. Top speed on 12.5 V is about 2920 ticks/s, so the unused auto speed of 3200 is out of reach. check: real motor, gearing, wheel size and spinning mass (wheel numbers are defaults)"
     },
     {
       "type": "crservo",
