@@ -21,7 +21,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          base=$(git ls-tree ${{ github.event.pull_request.base.sha }} lab | awk '{print $3}')
+          base=$(gh api "repos/${{ github.repository }}/contents/lab?ref=${{ github.event.pull_request.base.sha }}" -q .sha)
           head=$(git ls-tree HEAD lab | awk '{print $3}')
           [ "$base" = "$head" ] && exit 0
           status=$(gh api repos/BC4HSTEM/virtual-robot-partytime-lab/compare/$base...$head -q .status)
