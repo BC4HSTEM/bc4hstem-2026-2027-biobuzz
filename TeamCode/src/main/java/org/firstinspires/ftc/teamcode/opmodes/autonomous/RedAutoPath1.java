@@ -72,7 +72,9 @@ public class RedAutoPath1 extends RobotOpMode {
     public void init() {
         super.init();
 
-        robot.launcher.setAutoVelocity();
+        // Auto speeds off: autos shoot at TeleOp speed, which works on the field. See Launcher.setAutoVelocity().
+
+        // robot.launcher.setAutoVelocity();
 
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
