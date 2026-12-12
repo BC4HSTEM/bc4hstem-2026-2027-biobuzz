@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.autonomous.paths;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -19,8 +20,8 @@ public class BlueAllianceNonFlowerSidePath1 {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(79.6007, 9.2531, 270);
-    private final Pose path1 = poseFactory.of(79.183,32.0317,270);
+    private final Pose start = poseFactory.of(79.6007, 9.2531, -270);
+    private final Pose path1 = poseFactory.of(79.183,32.0317,-270);
     private final Pose point2Start = poseFactory.of(79.183,32.0317,39);
     private final Pose point2 = poseFactory.of(125.07,24.5369,170);
 
@@ -33,6 +34,7 @@ public class BlueAllianceNonFlowerSidePath1 {
 
     }
 
+    public Pose startPose() { return start; }
 
     public void init(){
         robot.drivetrain.setPose(start);
@@ -57,7 +59,11 @@ public class BlueAllianceNonFlowerSidePath1 {
                 robot.drivetrain.followPath(path1()),
 
                 //path 2
-                robot.drivetrain.followPath(path2())
+                robot.drivetrain.followPath(path2()),
+
+                instant(() -> {
+                    org.firstinspires.ftc.teamcode.globals.Path.getInstance().setFinalAutoPose(robot.drivetrain.follower.pose());
+                })
 
         );
     }

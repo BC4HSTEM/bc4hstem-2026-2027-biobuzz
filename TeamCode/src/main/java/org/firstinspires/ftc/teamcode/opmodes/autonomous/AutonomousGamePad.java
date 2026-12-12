@@ -16,6 +16,7 @@ import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;*/
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.globals.Alliance;
@@ -35,7 +36,7 @@ import org.firstinspires.ftc.teamcode.opmodes.autonomous.paths.BlueAllianceNonFl
 import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
 
 
-@Autonomous(name="Auto Gamepad", group="Stage")
+@Autonomous(name="Auto Gamepad", group="Competition")
 public class AutonomousGamePad extends RobotOpMode {
 
     @Override
@@ -43,6 +44,7 @@ public class AutonomousGamePad extends RobotOpMode {
         super.init();
         FtcDashboard dashboard = FtcDashboard.getInstance();
         showOptions();
+        placeRobotAtStart();
 
 
     }
@@ -140,6 +142,17 @@ public class AutonomousGamePad extends RobotOpMode {
         }
     }
 
+    private void placeRobotAtStart() {
+        boolean red = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED;
+        boolean flower = Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE;
+        Pose start;
+        if (red && flower)      start = new RedAllianceFlowerSidePath1(robot, telemetry).startPose();
+        else if (red)           start = new RedAllianceNonFlowerSidePath1(robot, telemetry).startPose();
+        else if (flower)        start = new BlueAllianceFlowerSidePath1(robot, telemetry).startPose();
+        else                    start = new BlueAllianceNonFlowerSidePath1(robot, telemetry).startPose();
+        robot.drivetrain.setPose(start);
+    }
+
     private void executePath(){
 
 
@@ -205,7 +218,7 @@ public class AutonomousGamePad extends RobotOpMode {
     private void showOptions(){
 
         telemetry.addLine("Press (X) for BLUE Alliance, (B) for RED Alliance");
-        telemetry.addLine("Press (Y) for STAGE Side, (A) for NON STAGE Side");
+        telemetry.addLine("Press (Y) for FLOWER Side, (A) for NON FLOWER Side");
         telemetry.addLine("Press (^) for Path 1");
         telemetry.addLine("Press (>) for Path 2");
         telemetry.addLine("Press (v) for Path 3");
@@ -215,6 +228,7 @@ public class AutonomousGamePad extends RobotOpMode {
 
     private void showSelection(){
         showOptions();
+        placeRobotAtStart();
         telemetry.addData("Selections ", String.format("Alliance: %s - Side: %s - Path: %s",
                 Alliance.getInstance().getAllianceTeam().toString(),
                 Side.getInstance().getPositionSide().toString(),
