@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autonomous;
 
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -17,7 +18,7 @@ import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
 import java.util.ArrayList;
 
 
-@Autonomous(name="Select Path By Name", group="Stage")
+@Autonomous(name="Select Path By Name", group="Competition")
 public class AutonomousSelectPathByName extends RobotOpMode {
 
     int curPath = 0;
@@ -38,6 +39,8 @@ public class AutonomousSelectPathByName extends RobotOpMode {
 
         FtcDashboard dashboard = FtcDashboard.getInstance();
         showOptions();
+
+        placeRobotAtStart();
 
 
     }
@@ -64,9 +67,9 @@ public class AutonomousSelectPathByName extends RobotOpMode {
     public void loop() {
         super.loop();
 
-        telemetry.addData("x", robot.drivetrain.pose().x());
-        telemetry.addData("y", robot.drivetrain.pose().y());
-        telemetry.addData("heading", robot.drivetrain.pose().heading());
+        //telemetry.addData("x", robot.drivetrain.pose().x());
+        //telemetry.addData("y", robot.drivetrain.pose().y());
+        //telemetry.addData("heading", robot.drivetrain.pose().heading());
 
         if (robot.drivetrain.currentPath() != null) {
             telemetry.addData("Current path distance remaining", robot.drivetrain.distanceToEndpoint());
@@ -103,28 +106,66 @@ public class AutonomousSelectPathByName extends RobotOpMode {
 
 
         if(curPath == 0){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
+            Side.getInstance().setPositionSide(Side.PositionSide.FLOWER_SIDE);
             RedAllianceFlowerSidePath1 rfPath1 = new RedAllianceFlowerSidePath1(robot, telemetry);
             rfPath1.init();
         }
         else if(curPath == 1){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
+            Side.getInstance().setPositionSide(Side.PositionSide.NON_FLOWER_SIDE);
             RedAllianceNonFlowerSidePath1 rnfPath1 = new RedAllianceNonFlowerSidePath1 (robot, telemetry);
             rnfPath1.init();
         }
         if(curPath == 2){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
+            Side.getInstance().setPositionSide(Side.PositionSide.FLOWER_SIDE);
             BlueAllianceFlowerSidePath1 bnfPath1 = new BlueAllianceFlowerSidePath1(robot, telemetry);
             bnfPath1.init();
         }
         if(curPath == 3){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
+            Side.getInstance().setPositionSide(Side.PositionSide.NON_FLOWER_SIDE);
             BlueAllianceNonFlowerSidePath1 bnfPath1 = new BlueAllianceNonFlowerSidePath1(robot, telemetry);
             bnfPath1.init();
         }
 
     }
 
+    private void placeRobotAtStart() {
+        boolean red = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED;
+        boolean flower = Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE;
+        Pose start;
+        if (red && flower)      start = new RedAllianceFlowerSidePath1(robot, telemetry).startPose();
+        else if (red)           start = new RedAllianceNonFlowerSidePath1(robot, telemetry).startPose();
+        else if (flower)        start = new BlueAllianceFlowerSidePath1(robot, telemetry).startPose();
+        else                    start = new BlueAllianceNonFlowerSidePath1(robot, telemetry).startPose();
+        robot.drivetrain.setPose(start);
+    }
+
     private void showOptions() {
 
         int prevPath = curPath - 1;
         int nextPath = curPath + 1;
+
+        if(curPath == 0){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
+            Side.getInstance().setPositionSide(Side.PositionSide.FLOWER_SIDE);
+        }
+        else if(curPath == 1){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
+            Side.getInstance().setPositionSide(Side.PositionSide.NON_FLOWER_SIDE);
+        }
+        if(curPath == 2){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
+            Side.getInstance().setPositionSide(Side.PositionSide.FLOWER_SIDE);
+        }
+        if(curPath == 3){
+            Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
+            Side.getInstance().setPositionSide(Side.PositionSide.NON_FLOWER_SIDE);
+        }
+
+        placeRobotAtStart();
 
 
         telemetry.addData("Previous Path", prevPath < 0 ? "" : autoSelections.get(prevPath));

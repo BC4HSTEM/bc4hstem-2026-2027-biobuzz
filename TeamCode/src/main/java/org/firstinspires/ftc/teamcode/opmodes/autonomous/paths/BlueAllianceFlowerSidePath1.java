@@ -38,6 +38,7 @@ public class BlueAllianceFlowerSidePath1 {
 
     }
 
+    public Pose startPose() { return start; }
 
     public void init(){
         robot.drivetrain.setPose(start);

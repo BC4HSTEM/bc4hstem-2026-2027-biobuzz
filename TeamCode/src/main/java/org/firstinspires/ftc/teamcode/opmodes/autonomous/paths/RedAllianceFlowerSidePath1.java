@@ -44,6 +44,8 @@ public class RedAllianceFlowerSidePath1 {
     }
 
 
+    public Pose startPose() { return start; }
+
     public void init(){
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
@@ -73,9 +75,9 @@ public class RedAllianceFlowerSidePath1 {
                 robot.feeder.off(),
                 robot.pusher.pusherDown(),
                 //path 2
-                //robot.drivetrain.followPath(path2()),
-                //robot.drivetrain.followPath(path3()),
-                //robot.drivetrain.followPath(path4())
+                robot.drivetrain.followPath(path2()),
+                robot.drivetrain.followPath(path3()),
+                robot.drivetrain.followPath(path4()),
 
                 instant(() -> {
                     org.firstinspires.ftc.teamcode.globals.Path.getInstance().setFinalAutoPose(robot.drivetrain.follower.pose());

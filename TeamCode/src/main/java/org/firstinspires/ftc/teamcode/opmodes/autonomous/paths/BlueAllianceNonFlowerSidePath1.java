@@ -20,8 +20,8 @@ public class BlueAllianceNonFlowerSidePath1 {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(79.6007, 9.2531, 270);
-    private final Pose path1 = poseFactory.of(79.183,32.0317,270);
+    private final Pose start = poseFactory.of(79.6007, 9.2531, -270);
+    private final Pose path1 = poseFactory.of(79.183,32.0317,-270);
     private final Pose point2Start = poseFactory.of(79.183,32.0317,39);
     private final Pose point2 = poseFactory.of(125.07,24.5369,170);
 
@@ -34,6 +34,7 @@ public class BlueAllianceNonFlowerSidePath1 {
 
     }
 
+    public Pose startPose() { return start; }
 
     public void init(){
         robot.drivetrain.setPose(start);
