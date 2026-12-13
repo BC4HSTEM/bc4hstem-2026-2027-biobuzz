@@ -91,11 +91,13 @@ public class AutonomousGamePad extends RobotOpMode {
         if(gamepad1.xWasPressed()){
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
             showSelection();
+            robot.leds.showAlliance();
         }
 
         if(gamepad1.bWasPressed()){
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
             showSelection();
+            robot.leds.showAlliance();
         }
 
     }
@@ -229,6 +231,7 @@ public class AutonomousGamePad extends RobotOpMode {
     private void showSelection(){
         showOptions();
         placeRobotAtStart();
+
         telemetry.addData("Selections ", String.format("Alliance: %s - Side: %s - Path: %s",
                 Alliance.getInstance().getAllianceTeam().toString(),
                 Side.getInstance().getPositionSide().toString(),

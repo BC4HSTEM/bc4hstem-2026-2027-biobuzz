@@ -19,6 +19,7 @@ public class Robot {
     public final Feeder feeder;
     public final Pusher pusher;
     public final Launcher launcher;
+    public final LEDs leds;
     //public final Blocker blocker;
     //public final Turret turret;
     //public final TapeSensor tapeSensor;
@@ -36,6 +37,7 @@ public class Robot {
         launcher = new Launcher(this);
         //blocker = new Blocker(this);
         feeder = new Feeder(this);
+        leds = new LEDs(this);
         //tapeSensor = new TapeSensor(this);
     }
 
