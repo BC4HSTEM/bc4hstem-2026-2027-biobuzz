@@ -28,6 +28,10 @@ fail() {
 printf '%s\n' "$first" | grep -Eq '^[PARTY]\([A-Za-z0-9/_-]+\): .+' \
   || fail "the first line must look like  R(subsystem): summary"
 
+# The template's placeholder words left in: R(subsystem): ... or ...: summary
+printf '%s\n' "$first" | grep -Eiq '^.\(subsystem\)|: *summary *$' \
+  && fail "replace the template's placeholder words: the part of the robot goes in the brackets, a real summary after the colon"
+
 printf '%s\n' "$msg" | grep -Eq '^(Problem|Did|Result|Next):[[:space:]]*[^[:space:]]' \
   || fail "fill in at least one of the Problem:, Did:, Result:, Next: lines"
 
