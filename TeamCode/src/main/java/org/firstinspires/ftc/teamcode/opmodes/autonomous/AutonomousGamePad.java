@@ -90,14 +90,15 @@ public class AutonomousGamePad extends RobotOpMode {
 
         if(gamepad1.xWasPressed()){
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
-            showSelection();
             robot.leds.showAlliance();
+            showSelection();
+
         }
 
         if(gamepad1.bWasPressed()){
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
-            showSelection();
             robot.leds.showAlliance();
+            showSelection();
         }
 
     }
