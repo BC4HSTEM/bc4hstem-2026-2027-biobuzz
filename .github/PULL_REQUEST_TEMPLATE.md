@@ -1,17 +1,18 @@
 <!-- Every design goes through the PARTY. Fill in what applies and delete the hints. -->
 
-### 🟧 P: Problem
-What problem does this solve? What are the requirements?
+### 🟧 P: Pinpoint the Problem
+Problem statement and requirements. What exactly needs to work, and why?
 
-### 🟩 A: Options
-What did you consider? Why this one?
+### 🟩 A: Analyze & Brainstorm
+Which options did you consider? A comparison table or weighted decision matrix is welcome. Why this one?
 
-### 🟨 R: What changed
+### 🟨 R: Rapid Prototype & Build
+What you built or changed (code, profile, CAD, parts).
 -
 
-### 🟦 T: How it was tested
+### 🟦 T: Test & Measure
 - [ ] Simulator (which OpMode?)
-- [ ] Bench test / field test (results, numbers)
+- [ ] Bench test / field test (success rate, cycle time, points of failure)
 
-### 🩷 Y: Reflect
-Anything surprising? A 5 Whys if something broke? What's next?
+### 🩷 Y: Ask why! Reflect & Iterate
+Anything surprising? A 5 Whys if something broke? Keep, refine or scrap? What does the next loop start with?
