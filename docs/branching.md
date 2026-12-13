@@ -15,7 +15,7 @@ main                                   shared code, simulator wiring, CI     ←
 2. **Robot work:** branch from your robot's main, for example `bots/green/feature/intake-rollers`, then open a PR back into `bots/green/main`.
 3. **Shared work** (helpers every robot uses, simulator setup, CI): branch from `main` and open a PR into `main`. After it merges, each robot pulls it in with a PR from `main` into `bots/<bot>/main`.
 4. **Changes flow down:** `main → bots/<bot>/main → features`. Robot-only code never goes up into `main`. If something proves useful to every robot, rebuild it as a shared change.
-5. **PARTY commits:** start each commit message with the step letter and the area, e.g. `R(intake): widen roller gap to 4 cm`. Add `Problem:`, `Did:`, `Result:` and `Next:` lines. `Y` commits explain the 5 Whys.
+5. **PARTY commits:** start each commit message with the step letter and the area, e.g. `R(intake): widen roller gap to 4 cm`. Add `Problem:`, `Did:`, `Result:` and `Next:` lines. The letter is the PARTY step: **P** Pinpoint the Problem, **A** Analyze & Brainstorm, **R** Rapid Prototype & Build, **T** Test & Measure, **Y** Ask why! Reflect & Iterate. `Y` commits explain the 5 Whys and need a `Root cause:` line. See [PARTY](../lab/docs/PARTY.md).
 6. **CI must pass** before merging. It checks that the robot APK builds and that the simulator compiles.
 
 ## Who can merge
