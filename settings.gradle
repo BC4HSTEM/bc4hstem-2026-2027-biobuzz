@@ -35,3 +35,14 @@ if (file('.git').exists()) {
         println 'Partytime lab: turned on git submodule.recurse so lab/ follows branch switches and pulls.'
     }
 }
+
+// ---- PARTY commits: pre-filled template and a format check -------------------------------------
+// Set for this clone on every sync:
+//   commit.template -> docs/party-commit.txt (full path: SourceTree ignores a relative one)
+//   core.hooksPath  -> .githooks, so .githooks/commit-msg checks every commit
+if (file('.git').exists() && file('docs/party-commit.txt').exists()) {
+    def template = file('docs/party-commit.txt').absolutePath.replace('\\', '/')
+    [['commit.template', template], ['core.hooksPath', '.githooks']].each { key, value ->
+        providers.exec { commandLine 'git', 'config', key, value; ignoreExitValue = true }.result.get()
+    }
+}

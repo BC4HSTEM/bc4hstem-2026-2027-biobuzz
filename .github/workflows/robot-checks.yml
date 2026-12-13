@@ -66,3 +66,23 @@ jobs:
         with:
           name: compatibility-report
           path: lab/simulation/build/reports/lab/compatibility.md
+
+  party-commits:
+    name: PARTY commit messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every commit in this PR follows PARTY
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$c" > msg.txt
+            sh .githooks/commit-msg msg.txt || { echo "::error::$(git log -1 --format='%h %s' "$c") does not follow PARTY"; bad=1; }
+          done
+          exit $bad
