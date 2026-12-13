@@ -20,7 +20,9 @@ fail() {
   echo ""
   echo "  Did: what you changed"
   echo ""
-  echo "Letters: P problem, A options, R build or change, T test, Y 5 Whys. Template: docs/party-commit.txt"
+  echo "Letters: P Pinpoint the Problem, A Analyze & Brainstorm, R Rapid Prototype & Build,"
+  echo "         T Test & Measure, Y Ask why! Reflect & Iterate (needs a Root cause: line)."
+  echo "Template: docs/party-commit.txt"
   echo "Fix the message and commit again."
   exit 1
 }
