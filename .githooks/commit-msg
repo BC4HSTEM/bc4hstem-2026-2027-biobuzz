@@ -1,0 +1,38 @@
+#!/bin/sh
+# PARTY commit check. Git runs this before every commit and passes the message file as $1.
+# The PR check on GitHub runs the same file, so both give the same answer.
+
+msg=$(grep -v '^#' "$1")                          # drop the comment lines git adds
+first=$(printf '%s\n' "$msg" | sed -n '/./{p;q;}') # first non-blank line
+
+# Messages git writes for you are fine as they are.
+case "$first" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+fail() {
+  echo ""
+  echo "PARTY check: $1"
+  echo "  Your first line: $first"
+  echo ""
+  echo "Example:"
+  echo "  R(auto): place robot at the chosen start during INIT"
+  echo ""
+  echo "  Did: what you changed"
+  echo ""
+  echo "Letters: P problem, A options, R build or change, T test, Y 5 Whys. Template: docs/party-commit.txt"
+  echo "Fix the message and commit again."
+  exit 1
+}
+
+printf '%s\n' "$first" | grep -Eq '^[PARTY]\([A-Za-z0-9/_-]+\): .+' \
+  || fail "the first line must look like  R(subsystem): summary"
+
+printf '%s\n' "$msg" | grep -Eq '^(Problem|Did|Result|Next):[[:space:]]*[^[:space:]]' \
+  || fail "fill in at least one of the Problem:, Did:, Result:, Next: lines"
+
+case "$first" in
+  Y*) printf '%s\n' "$msg" | grep -Eq '^Root cause:[[:space:]]*[^[:space:]]' \
+        || fail "a Y commit needs Why1: to Why5: lines and a Root cause: line" ;;
+esac
+exit 0
