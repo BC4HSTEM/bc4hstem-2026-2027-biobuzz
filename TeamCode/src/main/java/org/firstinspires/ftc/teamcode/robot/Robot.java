@@ -21,7 +21,7 @@ public class Robot {
     public final Launcher launcher;
     public final LEDs leds;
     //public final Blocker blocker;
-    //public final Turret turret;
+    public final Turret turret;
     //public final TapeSensor tapeSensor;
 
     public Robot(OpMode opMode) {
@@ -35,6 +35,7 @@ public class Robot {
         intake = new Intake(this, (() -> opMode.gamepad1.left_trigger), (() -> - opMode.gamepad1.right_trigger));
         pusher = new Pusher(this);
         launcher = new Launcher(this);
+        turret = new Turret(this); // after drivetrain: aims from its pose
         //blocker = new Blocker(this);
         feeder = new Feeder(this);
         leds = new LEDs(this);
