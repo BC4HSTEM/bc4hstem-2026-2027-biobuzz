@@ -19,7 +19,9 @@ public class TeleOp1 extends RobotOpMode {
     @Override
     public void init() {
         super.init();
-        robot.launcher.aimWith(robot.turret::getDistanceToHive); // launcher speed from the distance table
+        // Hand the launcher the turret's distance, so it can pick its speed from the distance table.
+        // "::" passes the method, not one number: the launcher asks for the latest distance every loop.
+        robot.launcher.aimWith(robot.turret::getDistanceToHive);
 
         if (Path.getInstance().getFinalAutoPose() != null){
             robot.drivetrain.follower.setPose(Path.getInstance().getFinalAutoPose());
@@ -58,6 +60,8 @@ public class TeleOp1 extends RobotOpMode {
             robot.launcher.off().schedule();
         }
 
+        // The feeder only pushes POLLEN in while the launcher is READY: inside the speed window
+        // (see Launcher.atTargetVelocity). After each shot the flywheel slows, so the feeder pauses until it recovers.
         if(robot.launcher.atTargetVelocity()){
             robot.feeder.on().schedule();
         }
@@ -73,8 +77,10 @@ public class TeleOp1 extends RobotOpMode {
             robot.pusher.pusherDown().schedule();
         }
 
+        // Y switches the launcher between the distance table and the old fixed speed (1150).
+        // "!" flips true/false. Telemetry shows TABLE or FIXED. It is static, so FTC Dashboard shows it too.
         if(gamepad1.yWasPressed()){
-            Launcher.USE_DISTANCE_TABLE = !Launcher.USE_DISTANCE_TABLE; // table speed <-> fixed speed
+            Launcher.USE_DISTANCE_TABLE = !Launcher.USE_DISTANCE_TABLE;
         }
 
         telemetry.addData("Intake Velocity", "in the loop");

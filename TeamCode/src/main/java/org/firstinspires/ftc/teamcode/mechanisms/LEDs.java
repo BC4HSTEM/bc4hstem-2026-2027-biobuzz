@@ -21,6 +21,8 @@ public class LEDs {
     private RevBlinkinLedDriver blinkin = null;
 
     public LEDs(Robot robot) {
+        // try/catch: hardwareMap.get throws if "leds" isn't in the robot's configuration. Catching it
+        // keeps every OpMode running on a robot without LEDs; blinkin just stays null.
         try {
             blinkin = robot.hardwareMap.get(RevBlinkinLedDriver.class, "leds");
         } catch (IllegalArgumentException e) {
@@ -30,7 +32,7 @@ public class LEDs {
 
     /** Flow the chosen alliance's colour. */
     public void showAlliance() {
-        if (blinkin == null) return;
+        if (blinkin == null) return;   // no LEDs on this robot: nothing to do
         if (Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED) {
             blinkin.setPattern(RED_ALLIANCE);
         } else {

@@ -35,10 +35,11 @@ public class Robot {
         intake = new Intake(this, (() -> opMode.gamepad1.left_trigger), (() -> - opMode.gamepad1.right_trigger));
         pusher = new Pusher(this);
         launcher = new Launcher(this);
-        turret = new Turret(this); // after drivetrain: aims from its pose
+        // The turret must come after the drivetrain: its constructor keeps robot.drivetrain to read the pose.
+        turret = new Turret(this);
         //blocker = new Blocker(this);
         feeder = new Feeder(this);
-        leds = new LEDs(this);
+        leds = new LEDs(this); // the Blinkin; the robot still runs if "leds" isn't in the configuration
         //tapeSensor = new TapeSensor(this);
     }
 
