@@ -57,8 +57,7 @@ public class RedAutoPath1 extends RobotOpMode {
                 // Wait for the launcher to be READY, then feed for shotsWaitTime, pausing whenever it isn't
                 // (after each shot the flywheel slows; a slow ball falls short). See Feeder.feedWhileReady.
                 waitUntil(robot.launcher::atTargetVelocity),
-                race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity)),
-                waitMs(shotsWaitTime), //wait until all 4 shots fired
+                race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity)), // 4 shots
                 robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
                 robot.feeder.off(),

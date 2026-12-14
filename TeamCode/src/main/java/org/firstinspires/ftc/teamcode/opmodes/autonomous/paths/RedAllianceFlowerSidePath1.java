@@ -74,7 +74,6 @@ public class RedAllianceFlowerSidePath1 {
                 // (after each shot the flywheel slows; a slow ball falls short). See Feeder.feedWhileReady.
                 waitUntil(robot.launcher::atTargetVelocity),
                 race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity)),
-                waitMs(shotsWaitTime), //wait until all 4 shots fired
 
                 robot.launcher.off(),
                 robot.feeder.off(),

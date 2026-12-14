@@ -51,8 +51,9 @@ public class BlueAllianceFlowerSidePath1 {
         // robot.launcher.setAutoVelocity();
 
         robot.launcher.on().schedule();
-        //make sure pusher is up
-        robot.pusher.pusherDown().schedule();
+        // Make sure the pusher is UP: it is the gate in front of the launcher, and DOWN keeps it shut,
+        // so the feeder turns but nothing gets out (this said pusherDown until Dec 2026: blue never shot).
+        robot.pusher.pusherUp().schedule();
 
         schedule(autoRoutine());
     }
@@ -68,7 +69,6 @@ public class BlueAllianceFlowerSidePath1 {
                 // (after each shot the flywheel slows; a slow ball falls short). See Feeder.feedWhileReady.
                 waitUntil(robot.launcher::atTargetVelocity),
                 race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity)),
-                waitMs(shotsWaitTime), //wait until all 4 shots fired
                 //robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
                 robot.feeder.off(),
