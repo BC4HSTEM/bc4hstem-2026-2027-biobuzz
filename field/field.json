@@ -10,9 +10,9 @@
     "cellSpacingIn": 27.2,
     "openingHeightIn": 50,
     "tipAtPollen": 8,
-    "nectarAsPollen": 0,
-    "startPollen": 4,
-    "startNectar": 3,
+    "nectarAsPollen": 2,
+    "startPollen": 0,
+    "startNectar": 2,
     "spillOnTip": true,
     "red": {
       "x": 59.2,
@@ -26,7 +26,7 @@
       "cellAxis": "y",
       "upCell": 1
     },
-    "notes": "Competition Manual (TU13) 9.6: pivot 43.95 in, CELL opening about 20 x 14 in, frame 49.46 x 38.95 in. Positions and CELL spacing from the field picture. Assumptions to check on a real HIVE: openingHeightIn (not in the manual) and whether NECTAR adds weight (team rule: 4 POLLEN preloaded, TIP at 8 POLLEN; 9.6 only says 'enough')."
+    "notes": "Competition Manual (TU13) 9.6: pivot 43.95 in, CELL opening about 20 x 14 in, frame 49.46 x 38.95 in. Positions and CELL spacing from the field picture. Assumptions to check on a real HIVE: openingHeightIn (not in the manual) and the tip weights (team rule: 8 POLLEN tip an empty CELL, 4 POLLEN tip the starting CELL with its 2 NECTAR, so a NECTAR weighs 2; 9.6 only says 'enough')."
   },
   "loadingZones": {
     "red": {
