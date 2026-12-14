@@ -18,7 +18,8 @@ public abstract class RobotOpMode extends OpMode {
                 robot.intake.periodic(),
                 robot.feeder.periodic(),
                 robot.pusher.periodic(),
-                robot.launcher.periodic()
+                robot.launcher.periodic(),
+                robot.turret.periodic()
         );
     }
 
