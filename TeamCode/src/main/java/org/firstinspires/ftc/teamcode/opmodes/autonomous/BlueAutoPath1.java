@@ -52,7 +52,6 @@ public class BlueAutoPath1 extends RobotOpMode {
                     robot.launcher.off().schedule();
 
                 }))*/
-                waitMs(shotsWaitTime), //wait until all 4 shots fired
                 robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
                 robot.feeder.off(),
