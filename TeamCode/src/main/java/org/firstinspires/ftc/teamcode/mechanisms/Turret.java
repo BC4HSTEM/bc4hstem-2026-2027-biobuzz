@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.globals.Alliance;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
@@ -57,10 +58,16 @@ public class Turret {
     private double lastTurretError = 0.0;
 
     private DriveTrain driveTrain = null;
+    private final Telemetry telemetry;
+
+    // Updated every loop by periodic(): how far the turret pivot is from the hive target, in inches.
+    // The launcher reads it to pick its speed from the distance table.
+    private double distanceInches = 0.0;
 
     public Turret (Robot robot){
 
         driveTrain = robot.drivetrain;
+        telemetry = robot.telemetry;
         targetX = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED ? RED_HIVE_X : BLUE_HIVE_X;
         targetY = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED ? RED_HIVE_Y : BLUE_HIVE_Y;
 
@@ -72,6 +79,11 @@ public class Turret {
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
+    }
+
+    /** How far the turret is from the hive it aims at, in inches, as of the last loop. */
+    public double getDistanceToHive() {
+        return distanceInches;
     }
 
     private double angleWrap(double radians) {
@@ -95,7 +107,7 @@ public class Turret {
 
             double deltaX = targetX - turretFieldX;
             double deltaY = targetY - turretFieldY;
-            double distanceInches = Math.hypot(deltaX, deltaY);
+            distanceInches = Math.hypot(deltaX, deltaY);
 
             double fieldAngleRad = Math.atan2(deltaY, deltaX);
             double robotRelativeAngleRad = angleWrap(fieldAngleRad - robotHeadingRad);
@@ -108,6 +120,8 @@ public class Turret {
 
             double turretPower = Range.clip((error * TURRET_kP) + (derivative * TURRET_kD), -0.8, 0.8);
             turretMotor.setPower(turretPower);
+
+            telemetry.addData("Hive distance (in)", "%.1f", distanceInches);
 
             /*double targetShooterVelocity = getInterpolatedVelocity(distanceInches);
             double currentShooterVelocity = shooterMotor.getVelocity();
