@@ -38,7 +38,7 @@ Only the people above can create a new `bots/<bot>/main`, for example when a yel
 
 Use lowercase and dashes, with no spaces. Git treats `Shooter` and `shooter` as different names, so stick to lowercase.
 
-> A step-by-step SourceTree guide (with screenshots) is coming in Step 6 of the platform plan.
+> Step by step in SourceTree: [SourceTree: branch, commit, pull request](sourcetree.md). New laptop? [Student setup](student-setup.md).
 
 ## The `lab` folder (simulator)
 `lab/` is a submodule: a pointer to one version of the simulator. Gradle sync turns on `submodule.recurse`, so switching branches and pulling update it automatically.
