@@ -90,14 +90,14 @@ public class AutonomousGamePad extends RobotOpMode {
 
         if(gamepad1.xWasPressed()){
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.BLUE);
-            robot.leds.showAlliance();
+            robot.leds.showAlliance(); // the Blinkin turns blue, so everyone can see the choice
             showSelection();
 
         }
 
         if(gamepad1.bWasPressed()){
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
-            robot.leds.showAlliance();
+            robot.leds.showAlliance(); // the Blinkin turns red
             showSelection();
         }
 

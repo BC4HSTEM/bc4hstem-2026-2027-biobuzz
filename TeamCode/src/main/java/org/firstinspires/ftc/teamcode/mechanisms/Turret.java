@@ -13,6 +13,18 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.globals.Alliance;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
+/**
+ * The turret: one motor ("turretMotor") that turns the launcher to face our alliance's HIVE, all match long.
+ *
+ * Every loop, periodic() does the same five steps (walk through them in order):
+ *   1. Where is the robot? Pedro's follower knows its pose: x, y in inches and its heading.
+ *   2. Where is the turret? The pivot sits TURRET_OFFSET_X/Y from the robot's center, turned with the robot.
+ *   3. Which way is the HIVE, and how far? deltaX, deltaY from the turret to the HIVE; hypot gives the distance.
+ *   4. What angle should the turret be at? The HIVE's direction minus the robot's heading, kept inside the stops.
+ *   5. Drive the motor toward that angle with a PD controller (P: push by how far off, D: brake by how fast it closes).
+ *
+ * The distance from step 3 is shared with the launcher (getDistanceToHive), which picks its speed from it.
+ */
 public class Turret {
 
     private DcMotorEx turretMotor = null;
@@ -61,7 +73,8 @@ public class Turret {
     private final Telemetry telemetry;
 
     // Updated every loop by periodic(): how far the turret pivot is from the hive target, in inches.
-    // The launcher reads it to pick its speed from the distance table.
+    // The launcher reads it to pick its speed from the distance table. Kept in a field (not a local
+    // variable inside periodic) so getDistanceToHive() can hand it out between loops.
     private double distanceInches = 0.0;
 
     public Turret (Robot robot){
@@ -81,11 +94,15 @@ public class Turret {
 
     }
 
-    /** How far the turret is from the hive it aims at, in inches, as of the last loop. */
+    /**
+     * How far the turret is from the hive it aims at, in inches, as of the last loop.
+     * TeleOp passes this method to the launcher: robot.launcher.aimWith(robot.turret::getDistanceToHive).
+     */
     public double getDistanceToHive() {
         return distanceInches;
     }
 
+    // Keeps an angle between -180° and +180° (in radians: -PI to PI), so the turret never turns the long way round.
     private double angleWrap(double radians) {
         while (radians > Math.PI) radians -= 2.0 * Math.PI;
         while (radians < -Math.PI) radians += 2.0 * Math.PI;
@@ -95,24 +112,31 @@ public class Turret {
 
     public Command periodic() {
         return infinite(() -> {
+            // Step 1: the robot's pose from Pedro (inches; heading in radians, 0 = facing +x).
             Pose robotPose = driveTrain.follower.pose();
             double robotX = robotPose.x();
             double robotY = robotPose.y();
             double robotHeadingRad = robotPose.heading();
 
+            // Step 2: rotate the pivot's offset by the robot's heading, then add it to the robot's position.
             double turretFieldX = robotX + (TURRET_OFFSET_X * Math.cos(robotHeadingRad))
                     - (TURRET_OFFSET_Y * Math.sin(robotHeadingRad));
             double turretFieldY = robotY + (TURRET_OFFSET_X * Math.sin(robotHeadingRad))
                     + (TURRET_OFFSET_Y * Math.cos(robotHeadingRad));
 
+            // Step 3: the arrow from the turret to the HIVE. Its length (Pythagoras: hypot) is the distance.
             double deltaX = targetX - turretFieldX;
             double deltaY = targetY - turretFieldY;
             distanceInches = Math.hypot(deltaX, deltaY);
 
+            // Step 4: atan2 gives the arrow's direction on the field; minus the heading gives it from the robot's
+            // front. Range.clip keeps it inside the stops so the wires don't wrap.
             double fieldAngleRad = Math.atan2(deltaY, deltaX);
             double robotRelativeAngleRad = angleWrap(fieldAngleRad - robotHeadingRad);
             double targetTurretDeg = Range.clip(Math.toDegrees(robotRelativeAngleRad), MIN_ANGLE_DEG, MAX_ANGLE_DEG);
 
+            // Step 5: PD control. error = how far off we are; derivative = how much that changed since last loop.
+            // Power = kP × error + kD × derivative, capped at 0.8 so the turret can't slam into its stops.
             double currentTurretDeg = turretMotor.getCurrentPosition() / TICKS_PER_DEGREE;
             double error = targetTurretDeg - currentTurretDeg;
             double derivative = error - lastTurretError;
@@ -121,6 +145,7 @@ public class Turret {
             double turretPower = Range.clip((error * TURRET_kP) + (derivative * TURRET_kD), -0.8, 0.8);
             turretMotor.setPower(turretPower);
 
+            // Shown on the Driver Hub and in FTC Dashboard: use it to stand at each distance-table row.
             telemetry.addData("Hive distance (in)", "%.1f", distanceInches);
 
             /*double targetShooterVelocity = getInterpolatedVelocity(distanceInches);
