@@ -54,10 +54,9 @@ public class Launcher {
     // speed that scores from there. Between two rows the speed is blended (see speedForDistance);
     // closer than row 1 uses row 1, farther than row 6 uses row 6. Keep the rows in order, nearest first.
     //
-    // Row 1 is REAL: the autos shoot from about 52-54 in (red after its first path, blue from its start) at 1150,
-    // which scored about 1 in 3 in Dec 2026. Rows 2-6 are SEED VALUES from the simulator (lab hiveShotTable:
-    // a 45° launch and a 50 in opening are guesses). The simulator throws weaker than the real robot, so
-    // expect the real speeds for rows 2-6 to come out lower.
+    // Row 1 is REAL: the autos shoot from about 54-56 in at 1150, which scored about 1 in 3 in Dec 2026.
+    // Rows 2-6 come from the simulator (lab hiveShotTable) with the HIVE opening set to 32 in, the height that
+    // makes the simulator agree with row 1. The 45° launch angle and that 32 in are still to be measured.
     // To replace a row with a real one:
     //   1. Drive until telemetry's "Hive distance (in)" reads about that row's distance.
     //   2. In FTC Dashboard, change that row's speed until shots score, then try a bit above and below.
@@ -65,14 +64,15 @@ public class Launcher {
     // ---------------------------------------------------------------------------------------------
     public static boolean USE_DISTANCE_TABLE = true;   // Y on gamepad 1 flips it in TeleOp
     public static double TABLE_1_IN = 54,  TABLE_1_SPEED = 1150;   // real: the autos' shooting spot
-    public static double TABLE_2_IN = 84,  TABLE_2_SPEED = 1568;
-    public static double TABLE_3_IN = 96,  TABLE_3_SPEED = 1600;
-    public static double TABLE_4_IN = 108, TABLE_4_SPEED = 1650;
-    public static double TABLE_5_IN = 120, TABLE_5_SPEED = 1703;
-    public static double TABLE_6_IN = 132, TABLE_6_SPEED = 1760;
+    public static double TABLE_2_IN = 72,  TABLE_2_SPEED = 1215;
+    public static double TABLE_3_IN = 96,  TABLE_3_SPEED = 1345;
+    public static double TABLE_4_IN = 108, TABLE_4_SPEED = 1410;
+    public static double TABLE_5_IN = 120, TABLE_5_SPEED = 1473;
+    public static double TABLE_6_IN = 132, TABLE_6_SPEED = 1533;
     // The ready window with the table on: the feeder runs only within this many ticks/s of the target,
     // above or below. Narrower = more consistent shots but more waiting. Tune it with real shots too.
-    public static double TABLE_SPEED_TOLERANCE = 50;
+    // The simulator's scoring windows are about ±20 to ±40, so 35.
+    public static double TABLE_SPEED_TOLERANCE = 35;
 
     // Where the distance comes from. Robot.java hands in the turret's getDistanceToHive (see aimWith).
     // null means nobody did: then the table is never used.
@@ -128,8 +128,8 @@ public class Launcher {
     }
 
     /**
-     * The table's speed for a distance. Example with rows 2 and 3: 90 in is halfway from row 2 (84 in, 1568)
-     * to row 3 (96 in, 1600), so the speed is halfway too: 1568 + 0.5 × (1600 - 1568) = 1584.
+     * The table's speed for a distance. Example with rows 2 and 3: 84 in is halfway from row 2 (72 in, 1215)
+     * to row 3 (96 in, 1345), so the speed is halfway too: 1215 + 0.5 × (1345 - 1215) = 1280.
      * "static" because it only uses the table, not this launcher's motor, so it can be tried on its own.
      */
     public static double speedForDistance(double inches) {
@@ -195,7 +195,7 @@ public class Launcher {
 
     /**
      * Runs every loop (RobotOpMode schedules it): spin to the target when ON, stop when OFF, and report.
-     * Telemetry reads like "Launcher (ticks/s)  TABLE 1532 of 1584  WAIT":
+     * Telemetry reads like "Launcher (ticks/s)  TABLE 1240 of 1280  WAIT":
      * where the speed comes from, the speed now, the target, and READY or WAIT.
      */
     public Command periodic() {
