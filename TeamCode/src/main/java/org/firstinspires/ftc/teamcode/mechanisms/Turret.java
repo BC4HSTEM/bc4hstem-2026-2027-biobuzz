@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 /**
  * The turret: one motor ("turretMotor") that turns the launcher to face our alliance's HIVE, all match long.
  *
- * Every loop, periodic() does the same five steps (walk through them in order):
+ * Every loop, periodic() does the same steps (walk through them in order; step 0 picks red or blue):
  *   1. Where is the robot? Pedro's follower knows its pose: x, y in inches and its heading.
  *   2. Where is the turret? The pivot sits TURRET_OFFSET_X/Y from the robot's center, turned with the robot.
  *   3. Which way is the HIVE, and how far? deltaX, deltaY from the turret to the HIVE; hypot gives the distance.
@@ -81,8 +81,8 @@ public class Turret {
 
         driveTrain = robot.drivetrain;
         telemetry = robot.telemetry;
-        targetX = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED ? RED_HIVE_X : BLUE_HIVE_X;
-        targetY = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED ? RED_HIVE_Y : BLUE_HIVE_Y;
+        // Which HIVE to aim at is picked every loop in periodic(), not here: Auto Gamepad and Select Path By Name
+        // choose the alliance during INIT, after this constructor has already run.
 
         // [CHANGE 8] Verify device names ("turretMotor", "shooterMotor") match Driver Hub config
         turretMotor = robot.hardwareMap.get(DcMotorEx.class, "turretMotor");
@@ -112,6 +112,11 @@ public class Turret {
 
     public Command periodic() {
         return infinite(() -> {
+            // Step 0: which HIVE is ours, read every loop so a choice made during INIT takes effect.
+            boolean red = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED;
+            targetX = red ? RED_HIVE_X : BLUE_HIVE_X;
+            targetY = red ? RED_HIVE_Y : BLUE_HIVE_Y;
+
             // Step 1: the robot's pose from Pedro (inches; heading in radians, 0 = facing +x).
             Pose robotPose = driveTrain.follower.pose();
             double robotX = robotPose.x();

@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
  *
  * How it decides how fast to spin (walk through it in this order):
  *   1. Autos call setAutoVelocity()?        -> LAUNCHER_AUTO_TARGET_VELOCITY.   (their calls are commented out today)
- *   2. TeleOp called aimWith(...) and the table is on (Y on gamepad 1)?
+ *   2. Robot called aimWith(...) (it does, for every OpMode) and the table is on (Y in TeleOp)?
  *                                           -> a speed from the distance table, for the turret's distance to the HIVE.
  *   3. Otherwise                            -> LAUNCHER_TARGET_VELOCITY, one fixed speed (1150).
  *
@@ -71,8 +71,8 @@ public class Launcher {
     // above or below. Narrower = more consistent shots but more waiting. Tune it with real shots too.
     public static double TABLE_SPEED_TOLERANCE = 50;
 
-    // Where the distance comes from. TeleOp hands in the turret's getDistanceToHive (see aimWith).
-    // null means nobody did (the autos): then the table is never used.
+    // Where the distance comes from. Robot.java hands in the turret's getDistanceToHive (see aimWith).
+    // null means nobody did: then the table is never used.
     private DoubleSupplier distanceToHive = null;
 
 
@@ -110,8 +110,8 @@ public class Launcher {
     }
 
     /**
-     * Pick the speed from the distance table, using this distance in inches. TeleOp calls it once in init():
-     *   robot.launcher.aimWith(robot.turret::getDistanceToHive);
+     * Pick the speed from the distance table, using this distance in inches. Robot.java calls it once:
+     *   launcher.aimWith(turret::getDistanceToHive);
      * "robot.turret::getDistanceToHive" hands over the method itself (a DoubleSupplier), not today's number,
      * so the launcher asks the turret for the latest distance every loop.
      */
@@ -163,14 +163,14 @@ public class Launcher {
     /**
      * The fastest speed that still counts as ready. Only the table has a top limit: as the robot drives closer,
      * the target drops, and the flywheel needs a moment to slow down; shooting then would fly over the HIVE.
-     * Fixed speeds keep no top limit, the way the autos have always worked on the real robot.
+     * Fixed speeds keep no top limit, the way they have always worked on the real robot.
      */
     public double getMaxVelocity() {
         if (usingTable()) return getTargetVelocity() + TABLE_SPEED_TOLERANCE;
         return Double.MAX_VALUE;
     }
 
-    /** Ready to shoot: the speed is inside the window. The feeder (TeleOp) and the autos wait for this. */
+    /** Ready to shoot: the speed is inside the window. TeleOp's feeder and the autos' feedWhileReady wait for this. */
     public boolean atTargetVelocity(){
         double velocity = getVelocity();
         return velocity >= getMinVelocity() && velocity <= getMaxVelocity();

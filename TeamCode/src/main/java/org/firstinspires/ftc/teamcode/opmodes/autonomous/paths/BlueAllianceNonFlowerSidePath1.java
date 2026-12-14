@@ -40,7 +40,8 @@ public class BlueAllianceNonFlowerSidePath1 {
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
 
-        // Auto speeds off: autos shoot at TeleOp speed, which works on the field. See Launcher.setAutoVelocity().
+        // Auto speeds off: the launcher picks its speed from the distance table (see Launcher). Uncommenting
+        // setAutoVelocity() would override the table with LAUNCHER_AUTO_TARGET_VELOCITY.
 
         // robot.launcher.setAutoVelocity();
 

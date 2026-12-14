@@ -4,6 +4,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.api.Paths;
@@ -44,7 +45,8 @@ public class BlueAllianceFlowerSidePath1 {
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
 
-        // Auto speeds off: autos shoot at TeleOp speed, which works on the field. See Launcher.setAutoVelocity().
+        // Auto speeds off: the launcher picks its speed from the distance table (see Launcher). Uncommenting
+        // setAutoVelocity() would override the table with LAUNCHER_AUTO_TARGET_VELOCITY.
 
         // robot.launcher.setAutoVelocity();
 
@@ -62,7 +64,10 @@ public class BlueAllianceFlowerSidePath1 {
                 //path 1
 
 
-                waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
+                // Wait for the launcher to be READY, then feed for shotsWaitTime, pausing whenever it isn't
+                // (after each shot the flywheel slows; a slow ball falls short). See Feeder.feedWhileReady.
+                waitUntil(robot.launcher::atTargetVelocity),
+                race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity)),
                 waitMs(shotsWaitTime), //wait until all 4 shots fired
                 //robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
