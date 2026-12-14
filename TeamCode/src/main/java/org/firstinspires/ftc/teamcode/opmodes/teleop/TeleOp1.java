@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.globals.Alliance;
 import org.firstinspires.ftc.teamcode.globals.Path;
+import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
 
@@ -18,6 +19,7 @@ public class TeleOp1 extends RobotOpMode {
     @Override
     public void init() {
         super.init();
+        robot.launcher.aimWith(robot.turret::getDistanceToHive); // launcher speed from the distance table
 
         if (Path.getInstance().getFinalAutoPose() != null){
             robot.drivetrain.follower.setPose(Path.getInstance().getFinalAutoPose());
@@ -71,6 +73,9 @@ public class TeleOp1 extends RobotOpMode {
             robot.pusher.pusherDown().schedule();
         }
 
+        if(gamepad1.yWasPressed()){
+            Launcher.USE_DISTANCE_TABLE = !Launcher.USE_DISTANCE_TABLE; // table speed <-> fixed speed
+        }
 
         telemetry.addData("Intake Velocity", "in the loop");
         telemetry.update();
