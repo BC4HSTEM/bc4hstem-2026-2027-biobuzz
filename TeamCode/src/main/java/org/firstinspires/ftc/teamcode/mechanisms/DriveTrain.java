@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 
 import static com.pedropathing.ivy.commands.Commands.infinite;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
@@ -16,7 +17,12 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+@Config
 public class DriveTrain {
+
+    // Below this speed (inches per second) the robot counts as stopped. The autos wait for it before shooting:
+    // a ball leaves with the robot's own speed added, so a robot still rolling toward the HIVE overshoots.
+    public static double STILL_IN_PER_S = 2.0;
 
     private DcMotor frontLeftDrive = null;
     private DcMotor backLeftDrive = null;
@@ -39,6 +45,17 @@ public class DriveTrain {
                 turn
         );
         update();
+    }
+
+    /** How fast the robot is moving, in inches per second (Pedro's estimate). */
+    public double speed() {
+        com.pedropathing.math.Velocity v = follower.velocity();
+        return Math.hypot(v.vx, v.vy);   // the length of the velocity arrow (Pythagoras again)
+    }
+
+    /** True once the robot has (nearly) stopped: slower than STILL_IN_PER_S. */
+    public boolean isStill() {
+        return speed() < STILL_IN_PER_S;
     }
 
     public Pose pose() {

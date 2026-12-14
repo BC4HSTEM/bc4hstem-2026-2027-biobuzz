@@ -64,7 +64,7 @@ public class Launcher {
     //   3. Type the middle of the speeds that scored back into this file and commit it (a T commit).
     // ---------------------------------------------------------------------------------------------
     public static boolean USE_DISTANCE_TABLE = true;   // Y on gamepad 1 flips it in TeleOp
-    public static double TABLE_1_IN = 48,  TABLE_1_SPEED = 1105;   // scores 1090-1120
+    public static double TABLE_1_IN = 42,  TABLE_1_SPEED = 1095;   // scores 1090-1100
     public static double TABLE_2_IN = 60,  TABLE_2_SPEED = 1155;   // 1130-1180 (the autos shoot from 54-56 in)
     public static double TABLE_3_IN = 72,  TABLE_3_SPEED = 1218;   // 1190-1245
     public static double TABLE_4_IN = 96,  TABLE_4_SPEED = 1348;   // 1320-1375
@@ -75,6 +75,10 @@ public class Launcher {
     // The simulator's scoring ranges are only about ±15 to ±30 around each speed (narrowest up close), so 20.
     // At ±35 the feeder fired up to 1190 from 55 in, where above about 1170 flies over the CELL.
     public static double TABLE_SPEED_TOLERANCE = 20;
+    // Closer than this, nothing can score: a ball launched at 45° is still rising as it passes the CELL's
+    // opening, so it flies over at any speed (the simulator: nothing under about 39 in). With the table on,
+    // the launcher is not READY this close, and telemetry says TOO CLOSE: back up.
+    public static double MIN_SHOT_DISTANCE_IN = 40;
 
     // Where the distance comes from. Robot.java hands in the turret's getDistanceToHive (see aimWith).
     // null means nobody did: then the table is never used.
@@ -175,10 +179,18 @@ public class Launcher {
         return Double.MAX_VALUE;
     }
 
-    /** Ready to shoot: the speed is inside the window. TeleOp's feeder and the autos' feedWhileReady wait for this. */
+    /** With the table on: far enough from the HIVE to score at all (see MIN_SHOT_DISTANCE_IN). */
+    public boolean inRange() {
+        return !usingTable() || distanceToHive.getAsDouble() >= MIN_SHOT_DISTANCE_IN;
+    }
+
+    /**
+     * Ready to shoot: far enough away, and the speed is inside the window.
+     * TeleOp's feeder and the autos' feedWhileReady wait for this.
+     */
     public boolean atTargetVelocity(){
         double velocity = getVelocity();
-        return velocity >= getMinVelocity() && velocity <= getMaxVelocity();
+        return inRange() && velocity >= getMinVelocity() && velocity <= getMaxVelocity();
     }
     /**
      * Use the LAUNCHER_AUTO_* speeds instead of the TeleOp ones. Until Dec 2026 this method had no
@@ -210,7 +222,7 @@ public class Launcher {
 
             telemetry.addData("Launcher (ticks/s)", "%s  %.0f of %.0f  %s",
                     usingTable() ? "TABLE" : "FIXED", getVelocity(), getTargetVelocity(),
-                    atTargetVelocity() ? "READY" : "WAIT");
+                    !inRange() ? "TOO CLOSE" : atTargetVelocity() ? "READY" : "WAIT");
 
         });
     }

@@ -44,8 +44,11 @@ public class BlueAutoPath1 extends RobotOpMode {
 
                 // Wait for the launcher to be READY, then feed for shotsWaitTime, pausing whenever it isn't
                 // (after each shot the flywheel slows; a slow ball falls short). See Feeder.feedWhileReady.
-                waitUntil(robot.launcher::atTargetVelocity),
-                race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity)),
+                // ...and the robot has stopped: a ball leaves with the robot's speed added, so shooting while
+                // still rolling toward the HIVE overshoots (DriveTrain.isStill).
+                waitUntil(() -> robot.launcher.atTargetVelocity() && robot.drivetrain.isStill()),
+                race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(
+                        () -> robot.launcher.atTargetVelocity() && robot.drivetrain.isStill())), // 4 shots
                 /*waitUntil(robot.launcher::atTargetVelocity).then(instant(() -> {
                     robot.feeder.on().schedule();
                     waitMs(shotsWaitTime).schedule();
