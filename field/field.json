@@ -8,7 +8,7 @@
   "notes": "Example for a season's field/field.json. POLLEN is 2.8 in (manual); its mass is not in the manual: weigh one. Ball spots are still the PRACTICE LAYOUT, not the official one. HIVES and LOADING ZONES are measured off the simulator's field picture.",
   "hives": {
     "cellSpacingIn": 27.2,
-    "openingHeightIn": 50,
+    "openingHeightIn": 32,
     "tipAtPollen": 8,
     "nectarAsPollen": 2,
     "startPollen": 0,
@@ -26,7 +26,7 @@
       "cellAxis": "y",
       "upCell": 1
     },
-    "notes": "Competition Manual (TU13) 9.6: pivot 43.95 in, CELL opening about 20 x 14 in, frame 49.46 x 38.95 in. Positions and CELL spacing from the field picture. Assumptions to check on a real HIVE: openingHeightIn (not in the manual) and the tip weights (team rule: 8 POLLEN tip an empty CELL, 4 POLLEN tip the starting CELL with its 2 NECTAR, so a NECTAR weighs 2; 9.6 only says 'enough')."
+    "notes": "Competition Manual (TU13) 9.6: pivot 43.95 in, CELL opening about 20 x 14 in, frame 49.46 x 38.95 in. Positions and CELL spacing from the field picture. Assumptions to check on a real HIVE: openingHeightIn (not in the manual; 32 is fitted, not measured: with a 45° launch it makes the simulator match the Mentor Bot's real auto shot, 1150 ticks/s from 54 in, Dec 2026; it was a guessed 50, at which nothing under about 70 in could score) and the tip weights (team rule: 8 POLLEN tip an empty CELL, 4 POLLEN tip the starting CELL with its 2 NECTAR, so a NECTAR weighs 2; 9.6 only says 'enough')."
   },
   "loadingZones": {
     "red": {
