@@ -223,6 +223,11 @@ public class Launcher {
             telemetry.addData("Launcher (ticks/s)", "%s  %.0f of %.0f  %s",
                     usingTable() ? "TABLE" : "FIXED", getVelocity(), getTargetVelocity(),
                     !inRange() ? "TOO CLOSE" : atTargetVelocity() ? "READY" : "WAIT");
+            // Plain numbers, so FTC Dashboard's Graph view can plot them (it can't plot the line above).
+            // Graph "launcher speed" against "launcher target" to see the dip after each shot and how fast it recovers.
+            telemetry.addData("launcher speed", getVelocity());
+            telemetry.addData("launcher target", getTargetVelocity());
+            if (distanceToHive != null) telemetry.addData("launcher distance in", distanceToHive.getAsDouble());
 
         });
     }
