@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 /**
  * The turret: one motor ("turretMotor") that turns the launcher to face our alliance's HIVE, all match long.
  *
- * Every loop, periodic() does the same steps (walk through them in order; step 0 picks red or blue):
+ * Every loop, periodic() does the same steps (walk through them in order; step 2b picks the CELL):
  *   1. Where is the robot? Pedro's follower knows its pose: x, y in inches and its heading.
  *   2. Where is the turret? The pivot sits TURRET_OFFSET_X/Y from the robot's center, turned with the robot.
  *   3. Which way is the HIVE, and how far? deltaX, deltaY from the turret to the HIVE; hypot gives the distance.
@@ -46,25 +46,28 @@ public class Turret {
     private static final double TURRET_OFFSET_Y = 0.0;
 
     // =========================================================================
-    // [CHANGE 4] TARGET: the center of each HIVE's upward CELL at the start of a match, in Pedro inches
-    // (the same coordinates as the robot's pose and the simulator). From field/field.json: the HIVE's
-    // pivot, plus or minus half the CELL spacing (27.2 / 2 = 13.6 in) toward the CELL that starts up.
-    //   red:  pivot (59.2, 75.0), lower CELL up -> (59.2, 75.0 - 13.6) = (59.2, 61.4)
-    //   blue: pivot (85.0, 69.5), upper CELL up -> (85.0, 69.5 + 13.6) = (85.0, 83.1)
-    // After a TIP the other CELL comes up, 27.2 in away; the turret keeps aiming at the starting one.
+    // [CHANGE 4] TARGETS: the centers of each HIVE's two CELLS, in Pedro inches (the same coordinates as the
+    // robot's pose and the simulator). From field/field.json: the HIVE's pivot, plus and minus half the CELL
+    // spacing (27.2 / 2 = 13.6 in) along y.
+    //   red:  pivot (59.2, 75.0) -> lower CELL (59.2, 61.4), upper CELL (59.2, 88.6). The lower one starts UP.
+    //   blue: pivot (85.0, 69.5) -> lower CELL (85.0, 55.9), upper CELL (85.0, 83.1). The upper one starts UP.
+    // A TIP swaps which CELL is UP. The turret aims at whichever of our CELLS is nearer: we only ever shoot
+    // from the UP CELL's side, so the nearer one is the one we can score in.
     // If the HIVEs move in field/field.json, change these to match.
     // =========================================================================
     private static final double RED_HIVE_X = 59.2;
-    private static final double RED_HIVE_Y = 61.4;
+    private static final double RED_LOWER_CELL_Y = 61.4;
+    private static final double RED_UPPER_CELL_Y = 88.6;
 
     private static final double BLUE_HIVE_X = 85.0;
-    private static final double BLUE_HIVE_Y = 83.1;
+    private static final double BLUE_LOWER_CELL_Y = 55.9;
+    private static final double BLUE_UPPER_CELL_Y = 83.1;
 
 
 
 
     private double targetX = RED_HIVE_X;
-    private double targetY = RED_HIVE_Y;
+    private double targetY = RED_LOWER_CELL_Y;
     private boolean isRedAlliance = true;
     private boolean loadedFromAuto = false;
 
@@ -118,11 +121,6 @@ public class Turret {
 
     public Command periodic() {
         return infinite(() -> {
-            // Step 0: which HIVE is ours, read every loop so a choice made during INIT takes effect.
-            boolean red = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED;
-            targetX = red ? RED_HIVE_X : BLUE_HIVE_X;
-            targetY = red ? RED_HIVE_Y : BLUE_HIVE_Y;
-
             // Step 1: the robot's pose from Pedro (inches; heading in radians, 0 = facing +x).
             Pose robotPose = driveTrain.follower.pose();
             double robotX = robotPose.x();
@@ -134,6 +132,15 @@ public class Turret {
                     - (TURRET_OFFSET_Y * Math.sin(robotHeadingRad));
             double turretFieldY = robotY + (TURRET_OFFSET_X * Math.sin(robotHeadingRad))
                     + (TURRET_OFFSET_Y * Math.cos(robotHeadingRad));
+
+            // Step 2b: which CELL to aim at. Our alliance's HIVE (read every loop, so a choice made during INIT
+            // takes effect), and of its two CELLS the one nearer the turret: the CELLS sit one above the other
+            // in y, so that is the lower CELL when the turret is below the HIVE's pivot, else the upper one.
+            boolean red = Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED;
+            double lowerY = red ? RED_LOWER_CELL_Y : BLUE_LOWER_CELL_Y;
+            double upperY = red ? RED_UPPER_CELL_Y : BLUE_UPPER_CELL_Y;
+            targetX = red ? RED_HIVE_X : BLUE_HIVE_X;
+            targetY = turretFieldY < (lowerY + upperY) / 2 ? lowerY : upperY;
 
             // Step 3: the arrow from the turret to the HIVE. Its length (Pythagoras: hypot) is the distance.
             double deltaX = targetX - turretFieldX;
@@ -158,6 +165,7 @@ public class Turret {
 
             // Shown on the Driver Hub and in FTC Dashboard: use it to stand at each distance-table row.
             telemetry.addData("Hive distance (in)", "%.1f", distanceInches);
+            telemetry.addData("Aiming at", "%s HIVE, %s CELL", red ? "red" : "blue", targetY == lowerY ? "lower" : "upper");
 
             /*double targetShooterVelocity = getInterpolatedVelocity(distanceInches);
             double currentShooterVelocity = shooterMotor.getVelocity();
