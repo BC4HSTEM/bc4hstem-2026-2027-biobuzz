@@ -46,13 +46,19 @@ public class Turret {
     private static final double TURRET_OFFSET_Y = 0.0;
 
     // =========================================================================
-    // [CHANGE 4] SHIFTED TARGET COORDINATES ((0,0) AT LEFT OF RED BOX, 141.5" FIELD)
+    // [CHANGE 4] TARGET: the center of each HIVE's upward CELL at the start of a match, in Pedro inches
+    // (the same coordinates as the robot's pose and the simulator). From field/field.json: the HIVE's
+    // pivot, plus or minus half the CELL spacing (27.2 / 2 = 13.6 in) toward the CELL that starts up.
+    //   red:  pivot (59.2, 75.0), lower CELL up -> (59.2, 75.0 - 13.6) = (59.2, 61.4)
+    //   blue: pivot (85.0, 69.5), upper CELL up -> (85.0, 69.5 + 13.6) = (85.0, 83.1)
+    // After a TIP the other CELL comes up, 27.2 in away; the turret keeps aiming at the starting one.
+    // If the HIVEs move in field/field.json, change these to match.
     // =========================================================================
-    private static final double RED_HIVE_X = 70.75;
-    private static final double RED_HIVE_Y = 56.0;
+    private static final double RED_HIVE_X = 59.2;
+    private static final double RED_HIVE_Y = 61.4;
 
-    private static final double BLUE_HIVE_X = 70.75;
-    private static final double BLUE_HIVE_Y = 85.5;
+    private static final double BLUE_HIVE_X = 85.0;
+    private static final double BLUE_HIVE_Y = 83.1;
 
 
 
