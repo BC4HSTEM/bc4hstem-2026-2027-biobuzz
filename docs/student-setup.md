@@ -1,0 +1,52 @@
+# Student setup: from a new laptop to driving the simulator
+
+About 45 minutes the first time, mostly downloads. Do it on Wi‑Fi. Ask a mentor if a step looks different on your screen.
+
+## 1. Accounts
+- A **GitHub** account. Send your username to a mentor so you're added to BC4HSTEM.
+
+## 2. Install
+| Tool | Get it from | Notes |
+|---|---|---|
+| **Android Studio** (Narwhal 3 Feature Drop or later) | developer.android.com/studio | Accept the defaults. |
+| **SourceTree** | sourcetreeapp.com | Sign in with GitHub when it asks (Bitbucket account not needed). |
+
+You don't need to install Java. The first Gradle sync downloads what the simulator needs.
+
+## 3. Get the code
+1. In SourceTree: **New… → Clone from URL**.
+2. URL: `https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz`
+3. Destination: `Documents/ftc/bc4hstem-2026-2027-biobuzz`. SourceTree also downloads the `lab` folder (the simulator).
+4. In the sidebar under **Remotes → origin**, double-click your robot's main, for example `bots/green/main`. SourceTree makes a local copy of it.
+
+## 4. Open it in Android Studio
+1. **File → Open…** and pick the `bc4hstem-2026-2027-biobuzz` folder.
+2. Wait for **Gradle sync** to finish (bottom bar). The first time takes several minutes.
+
+The first sync also sets up git for you:
+- `lab` follows your branch switches and pulls, so you never commit it by accident.
+- New commits start from the PARTY template (`docs/party-commit.txt`).
+- Every commit is checked for the PARTY format before it's saved.
+
+## 5. Run the simulator
+1. In the run menu at the top, pick **Simulate Robot**, then click ▶.
+2. It opens your robot, set by the branch you're on (`lab.defaultProfile` in `gradle.properties`).
+3. Pick an OpMode, press **INIT**, then **START**.
+4. Drive with the **on-screen gamepad** in the simulator window. Plugged-in gamepads and FTC Dashboard's gamepad don't drive the simulator yet.
+5. While it runs: **FTC Dashboard** at http://localhost:8080/dash and **Panels** at http://localhost:8001 show telemetry and let you tune `@Config` values live.
+
+Other entries in the run menu:
+- **Robot Workbench**: edit your robot's profile with a live drawing.
+- **Check Robot Profiles**: checks every profile before you commit one.
+
+## 6. Make your first change
+Follow [SourceTree: branch, commit, pull request](sourcetree.md).
+
+## When something goes wrong
+| You see | Do this |
+|---|---|
+| SourceTree lists `lab` as a change | Don't commit it. Click **Terminal** in SourceTree and run `git submodule update`. |
+| Gradle sync fails on the first try | **File → Sync Project with Gradle Files** once more. Downloads sometimes time out. |
+| The commit box is empty, no PARTY template | Run Gradle sync once, then close and reopen SourceTree. |
+| "PARTY check:" when you commit | Your first line needs a letter and area, for example `R(intake): widen roller gap`. Fix it and commit again. |
+| The simulator says an OpMode isn't supported | **Simulator Compatibility Report** in the run menu lists what runs and why. |
