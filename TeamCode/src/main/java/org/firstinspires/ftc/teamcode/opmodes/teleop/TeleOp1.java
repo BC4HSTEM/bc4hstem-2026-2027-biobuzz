@@ -65,7 +65,9 @@ public class TeleOp1 extends RobotOpMode {
 
         // The feeder only pushes POLLEN in while the launcher is READY: inside the speed window
         // (see Launcher.atTargetVelocity). After each shot the flywheel slows, so the feeder pauses until it recovers.
-        if(robot.launcher.atTargetVelocity()){
+        // It also waits for the robot to stop (DriveTrain.isStill): a ball carries the robot's own motion,
+        // so shooting on the move sends it long or short. The autos wait the same way.
+        if(robot.launcher.atTargetVelocity() && robot.drivetrain.isStill()){
             robot.feeder.on().schedule();
         }
         else{
