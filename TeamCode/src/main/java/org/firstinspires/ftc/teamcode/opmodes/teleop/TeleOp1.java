@@ -21,13 +21,18 @@ public class TeleOp1 extends RobotOpMode {
         super.init();
         // The launcher already picks its speed from the turret's distance: Robot.java sets that up for every OpMode.
 
+        // Start where the auto left the robot (saved by RobotOpMode.stop), or at our alliance's start pose
+        // if no auto ran since the app started. Telemetry says which, so the drivers can check before START.
         if (Path.getInstance().getFinalAutoPose() != null){
             robot.drivetrain.follower.setPose(Path.getInstance().getFinalAutoPose());
+            robot.telemetry.addData("Start pose", "from auto: %s", Path.getInstance().getFinalAutoPose());
         }
         else{
 
             robot.drivetrain.follower.setPose(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED ? Path.getInstance().getRedStartPose() : Path.getInstance().getBlueStartPose());
+            robot.telemetry.addData("Start pose", "no auto ran: %s alliance start", Alliance.getInstance().getAllianceTeam());
         }
+        robot.telemetry.update();
 
     }
 

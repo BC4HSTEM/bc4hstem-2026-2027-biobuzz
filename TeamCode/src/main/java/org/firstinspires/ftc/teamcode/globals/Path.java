@@ -12,6 +12,9 @@ public enum Path {
         PATH_4
     }
 
+    // Where the robot was when the last auto stopped. Kept here (an enum singleton) because it lives as long as
+    // the Robot Controller app, so TeleOp can read what the auto saved. RobotOpMode clears it when an auto starts
+    // and saves it when an auto stops, so TeleOp never starts from an old run's pose.
     private Pose finalAutoPose = null;
 
     // [CHANGE 5] Fallback start poses if TeleOp runs without Auto first
@@ -30,6 +33,11 @@ public enum Path {
 
     public void setFinalAutoPose(Pose finalPose){
         finalAutoPose = finalPose;
+    }
+
+    /** Forget the saved pose. RobotOpMode calls it when an auto starts. */
+    public void clearFinalAutoPose(){
+        finalAutoPose = null;
     }
 
     public Pose getFinalAutoPose(){
