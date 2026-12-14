@@ -37,6 +37,9 @@ public class Robot {
         launcher = new Launcher(this);
         // The turret must come after the drivetrain: its constructor keeps robot.drivetrain to read the pose.
         turret = new Turret(this);
+        // Every OpMode (TeleOp and the autos) picks the launcher speed from the distance table, using the
+        // turret's distance to the HIVE. "::" passes the method, so the launcher asks for the latest distance each loop.
+        launcher.aimWith(turret::getDistanceToHive);
         //blocker = new Blocker(this);
         feeder = new Feeder(this);
         leds = new LEDs(this); // the Blinkin; the robot still runs if "leds" isn't in the configuration

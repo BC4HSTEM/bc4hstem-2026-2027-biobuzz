@@ -19,9 +19,7 @@ public class TeleOp1 extends RobotOpMode {
     @Override
     public void init() {
         super.init();
-        // Hand the launcher the turret's distance, so it can pick its speed from the distance table.
-        // "::" passes the method, not one number: the launcher asks for the latest distance every loop.
-        robot.launcher.aimWith(robot.turret::getDistanceToHive);
+        // The launcher already picks its speed from the turret's distance: Robot.java sets that up for every OpMode.
 
         if (Path.getInstance().getFinalAutoPose() != null){
             robot.drivetrain.follower.setPose(Path.getInstance().getFinalAutoPose());
