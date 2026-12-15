@@ -20,15 +20,11 @@ public abstract class RobotOpMode extends OpMode {
         robot = new Robot(this);
 
         // Each mechanism's periodic() is a command that runs every loop until the OpMode stops.
-        // The turret runs after the launcher; the launcher reads the turret's distance from the loop
-        // before, which is 20 ms or so old: close enough.
         schedule(
                 robot.drivetrain.periodic(),
                 robot.intake.periodic(),
                 robot.feeder.periodic(),
-                robot.pusher.periodic(),
-                robot.launcher.periodic(),
-                robot.turret.periodic()
+                robot.launcher.periodic()
         );
     }
 
@@ -45,7 +41,7 @@ public abstract class RobotOpMode extends OpMode {
 
     /**
      * Runs when the OpMode ends, whether its steps finished, the 30 seconds ran out or a driver pressed STOP.
-     * For an auto, save where the robot is, so TeleOp starts from there (see TeleOp1.init).
+     * For an auto, save where the robot is, so TeleOp starts from there (see OrangeTeleOp.init).
      */
     @Override
     public void stop() {
