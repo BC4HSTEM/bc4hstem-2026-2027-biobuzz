@@ -14,10 +14,11 @@ public class TankConfig {
     public String rightName = "backRight";   // port 1
     public String imuName = "imu";           // the Control Hub's built-in IMU
 
-    // The starter bot drove with left FORWARD and right REVERSE. If pushing the stick forward
-    // spins the robot instead of driving it straight, flip one of these.
-    public DcMotorSimple.Direction leftDirection = DcMotorSimple.Direction.FORWARD;
-    public DcMotorSimple.Direction rightDirection = DcMotorSimple.Direction.REVERSE;
+    // The starter bot had left FORWARD and right REVERSE, and its to-do list said "Reverse driving direction":
+    // it drove backwards. Both are flipped here. The simulator agrees: like a real robot, the left motor
+    // must be REVERSED to drive forward. If pushing the stick forward spins the robot, flip just one.
+    public DcMotorSimple.Direction leftDirection = DcMotorSimple.Direction.REVERSE;
+    public DcMotorSimple.Direction rightDirection = DcMotorSimple.Direction.FORWARD;
 
     // Brake when the driver lets go of the sticks (the robot stops quicker and doesn't drift).
     public boolean manualBrakeMode = true;
@@ -28,7 +29,7 @@ public class TankConfig {
 
     // Encoder ticks -> inches. check: motor and wheel.
     //   ticks per wheel turn: 537.7 for a goBILDA 312 RPM motor (28 ticks x 19.2:1 gearbox).
-    //   wheel diameter: 96 mm = 3.78 in.
+    //   wheel diameter: 96 mm = 3.78 in. (robot-profiles/mentors-orange.json uses the same numbers.)
     // Calibrate: push the robot exactly 48 in straight ahead, read "left ticks" and "right ticks"
     // in telemetry, and set INCHES_PER_TICK = 48 / (the average of the two).
     public double ticksPerWheelTurn = 537.7;
