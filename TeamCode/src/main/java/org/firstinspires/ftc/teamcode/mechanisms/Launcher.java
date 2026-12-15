@@ -6,7 +6,9 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import java.util.function.DoubleSupplier;
 
@@ -16,11 +18,15 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 /**
  * The launcher: one flywheel motor ("launcher") that throws POLLEN at the HIVE.
  *
+ * ORANGE BOT: it has no turret, so Robot.java doesn't call aimWith and the launcher always uses the
+ * fixed speed below (1250, the starter bot's). The distance table stays for later: hand aimWith a
+ * distance worked out from the robot's pose, once the drivers aim by turning the robot.
+ *
  * How it decides how fast to spin (walk through it in this order):
  *   1. Autos call setAutoVelocity()?        -> LAUNCHER_AUTO_TARGET_VELOCITY.   (their calls are commented out today)
  *   2. Robot called aimWith(...) (it does, for every OpMode) and the table is on (Y in TeleOp)?
  *                                           -> a speed from the distance table, for the turret's distance to the HIVE.
- *   3. Otherwise                            -> LAUNCHER_TARGET_VELOCITY, one fixed speed (1150).
+ *   3. Otherwise                            -> LAUNCHER_TARGET_VELOCITY, one fixed speed (1250 on the orange bot).
  *
  * How it decides it is READY to shoot (atTargetVelocity(), which the feeder waits for):
  *   - Table speeds: inside a window, target - TABLE_SPEED_TOLERANCE to target + TABLE_SPEED_TOLERANCE.
@@ -41,8 +47,8 @@ public class Launcher {
     private DcMotorEx launcher = null;
 
     // Speeds are in encoder ticks per second (what DcMotorEx.getVelocity() reports), not RPM.
-    public static int LAUNCHER_TARGET_VELOCITY = 1150;
-    public static int LAUNCHER_MIN_VELOCITY = 1100;
+    public static int LAUNCHER_TARGET_VELOCITY = 1250;   // the starter bot's speeds
+    public static int LAUNCHER_MIN_VELOCITY = 1200;
     public static int LAUNCHER_AUTO_TARGET_VELOCITY = 3200;
     public static int LAUNCHER_AUTO_MIN_VELOCITY = 3150;
     // false = TeleOp speeds, true = auto speeds (see setAutoVelocity). The speeds are read from the
@@ -92,7 +98,11 @@ public class Launcher {
 
     public Launcher(Robot robot){
 
-        launcher = robot.hardwareMap.get(DcMotorEx.class, "launcher");
+        launcher = robot.hardwareMap.get(DcMotorEx.class, "launcher");   // port 2
+        // From the starter bot: hold a speed using the encoder (needs the launcher's encoder cable plugged in
+        // next to the motor's port), with its tuned PIDF numbers. F does most of the work: power per speed.
+        launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
 
         telemetry = robot.telemetry;
     }

@@ -24,10 +24,7 @@ public class DriveTrain {
     // a ball leaves with the robot's own speed added, so a robot still rolling toward the HIVE overshoots.
     public static double STILL_IN_PER_S = 2.0;
 
-    private DcMotor frontLeftDrive = null;
-    private DcMotor backLeftDrive = null;
-    private DcMotor frontRightDrive = null;
-    private DcMotor backRightDrive = null;
+    // The orange bot's two drive motors live inside Pedro's follower (pedro/Tank, set up in pedro/Constants).
     public final Follower follower;
     private final Telemetry telemetry;
 
@@ -37,13 +34,14 @@ public class DriveTrain {
         telemetry = robot.telemetry;
     }
 
-    public void mecanumDrive(double forward, double strafe, double turn){
-
-        follower.manual(
-                forward,
-                strafe,
-                turn
-        );
+    /**
+     * Arcade drive, the way the starter bot drove: one stick drives forward and back, the other turns.
+     * forward: -1 (full back) to 1 (full ahead). turn: positive turns left (counter-clockwise), like Pedro.
+     * A tank robot can't strafe, so Pedro's sideways power is always 0. Pedro's Tank works out
+     * left = forward - turn and right = forward + turn, the starter bot's formula with the turn sign flipped.
+     */
+    public void arcadeDrive(double forward, double turn){
+        follower.manual(forward, 0, turn);
         update();
     }
 
