@@ -1,7 +1,7 @@
 {
   "$schema": "../lab/profiles/robot-profile.schema.json",
-  "id": "mentors",
-  "name": "Mentor Bot",
+  "id": "mentors-green",
+  "name": "Mentor Green Bot",
   "color": "#8a96ad",
   "season": "2026-2027 BioBuzz",
   "notes": "Hardware names must match TeamCode and the Driver Hub configuration. Motor models marked 'check' are best guesses: confirm them on the real robot.",
