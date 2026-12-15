@@ -1,5 +1,5 @@
 # Who is asked to review automatically. (Merging is controlled separately by branch protection:
-# main -> hbostic, soulreverie; bots/*/main -> ftc14169beta, hbostic, soulreverie.)
+# main -> hbostic, soulreverie; bots/*/main and bots/mentors/*/main -> ftc14169beta, hbostic, soulreverie.)
 
 # Robot code: bot lead + maintainers
 /TeamCode/              @ftc14169beta @hbostic @soulreverie
