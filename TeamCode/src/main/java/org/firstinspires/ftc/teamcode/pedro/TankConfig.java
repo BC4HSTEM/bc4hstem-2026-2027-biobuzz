@@ -14,11 +14,11 @@ public class TankConfig {
     public String rightName = "backRight";   // port 1
     public String imuName = "imu";           // the Control Hub's built-in IMU
 
-    // The starter bot had left FORWARD and right REVERSE, and its to-do list said "Reverse driving direction":
-    // it drove backwards. Both are flipped here. The simulator agrees: like a real robot, the left motor
-    // must be REVERSED to drive forward. If pushing the stick forward spins the robot, flip just one.
-    public DcMotorSimple.Direction leftDirection = DcMotorSimple.Direction.REVERSE;
-    public DcMotorSimple.Direction rightDirection = DcMotorSimple.Direction.FORWARD;
+    // Same as the starter bot, which drove correctly on the real robot: left FORWARD, right REVERSE.
+    // The simulator matches because mentors-orange.json says "reversedMotor": "right".
+    // If you change these, change that too. If pushing the stick forward spins the robot, flip just one.
+    public DcMotorSimple.Direction leftDirection = DcMotorSimple.Direction.FORWARD;
+    public DcMotorSimple.Direction rightDirection = DcMotorSimple.Direction.REVERSE;
 
     // Brake when the driver lets go of the sticks (the robot stops quicker and doesn't drift).
     public boolean manualBrakeMode = true;
