@@ -13,7 +13,8 @@
       "right": "backRight"
     },
     "wheelDiameterIn": 3.78,
-    "trackWidthIn": 16.0
+    "trackWidthIn": 16.0,
+    "reversedMotor": "right"
   },
   "localizer": {
     "type": "driveEncoders"
