@@ -1,0 +1,23 @@
+BC4HSTEM Partytime ^s team code: Zero-Clause BSD (0BSD)
+
+This license covers what our team wrote in this repository: our OpModes and
+code in TeamCode, robot-profiles/, field/, docs/, and our own build and CI
+files. It does not cover the FTC SDK from FIRST (FtcRobotController, libs,
+doc/ and any file that carries a FIRST copyright notice, such as
+TeamCode/.../BasicOpMode_Iterative.java). Those stay under FIRST's license
+in LICENSE. The lab/ submodule has its own license in its own repository.
+
+----------------------------------------------------------------------------
+
+Copyright (C) 2026 BC4HSTEM (Berkeley County Walker Bots 4-H STEM)
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
+OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
