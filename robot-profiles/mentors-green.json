@@ -1,7 +1,7 @@
 {
   "$schema": "../lab/profiles/robot-profile.schema.json",
-  "id": "mentors",
-  "name": "Mentor Bot",
+  "id": "mentors-green",
+  "name": "Mentor Green Bot",
   "color": "#8a96ad",
   "season": "2026-2027 BioBuzz",
   "notes": "Hardware names must match TeamCode and the Driver Hub configuration. Motor models marked 'check' are best guesses: confirm them on the real robot.",
@@ -46,6 +46,20 @@
     {
       "type": "servo",
       "name": "pusher"
+    },
+    {
+      "type": "turret",
+      "name": "turretMotor",
+      "motorType": "Gobilda192",
+      "turret": {
+        "gearRatio": 4.0,
+        "minAngleDeg": -180.0,
+        "maxAngleDeg": 180.0,
+        "offsetXIn": -3.5,
+        "offsetYIn": 0.0,
+        "startAngleDeg": 0.0
+      },
+      "notes": "Turret.java: goBILDA 312 RPM (537.7 ticks/rev), 4:1, pivot 3.5 in behind center, soft limits ±135° in code. check: real hard stops (wires)"
     }
   ],
   "balls": {
@@ -60,6 +74,7 @@
     "gateOpenAbove": 0.5,
     "launcher": "launcher",
     "launchSide": "front",
+    "turret": "turretMotor",
     "launchAngleDeg": 45.0,
     "launchHeightIn": 12.0
   }
