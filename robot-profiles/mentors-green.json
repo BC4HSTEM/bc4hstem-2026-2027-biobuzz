@@ -76,7 +76,7 @@
       "type": "camera",
       "name": "Webcam 1",
       "camera": {
-        "model": "USB webcam",
+        "model": "Logitech webcam",
         "offsetXIn": 7.0,
         "offsetYIn": 0.0,
         "heightIn": 10.0,
@@ -86,7 +86,7 @@
         "widthPx": 640,
         "heightPx": 480
       },
-      "notes": "check: everything. Which webcam, where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. Not in TeamCode yet"
+      "notes": "A Logitech webcam (check which model: C270 about 55° view, C920 about 70°). check: where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. Not in TeamCode yet"
     }
   ],
   "balls": {
