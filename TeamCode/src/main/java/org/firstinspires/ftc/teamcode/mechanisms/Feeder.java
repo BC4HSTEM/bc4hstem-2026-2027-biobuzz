@@ -5,6 +5,7 @@ import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.CRServo;
 
@@ -13,7 +14,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 
 import java.util.function.BooleanSupplier;
 
-@Config
+@Config        // FTC Dashboard: 192.168.43.1:8080/dash
+@Configurable  // Panels: 192.168.43.1:8001
 public class Feeder {
 
     enum Mode {

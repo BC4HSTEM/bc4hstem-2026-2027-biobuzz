@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.robot;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -26,9 +27,12 @@ public class Robot {
 
     public Robot(OpMode opMode) {
         hardwareMap = opMode.hardwareMap;
+        // Every telemetry line goes to the Driver Hub, FTC Dashboard (192.168.43.1:8080/dash)
+        // and Panels (192.168.43.1:8001). In the simulator: localhost:8080/dash and localhost:8001.
         telemetry = new MultipleTelemetry(
                 opMode.telemetry,
-                FtcDashboard.getInstance().getTelemetry()
+                FtcDashboard.getInstance().getTelemetry(),
+                PanelsTelemetry.INSTANCE.getFtcTelemetry()
         );
 
         drivetrain = new DriveTrain(this);

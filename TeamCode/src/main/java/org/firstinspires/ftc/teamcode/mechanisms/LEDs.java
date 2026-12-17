@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.hardware.rev.RevBlinkinLedDriver.BlinkinPattern;
 
@@ -12,7 +13,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
  * With no OpMode running, the Blinkin shows its own idle pattern (orange/green), set on the device.
  * The code only changes it to the alliance colour once an alliance is chosen.
  */
-@Config
+@Config        // FTC Dashboard: 192.168.43.1:8080/dash
+@Configurable  // Panels: 192.168.43.1:8001
 public class LEDs {
 
     public static BlinkinPattern RED_ALLIANCE = BlinkinPattern.LIGHT_CHASE_RED;
