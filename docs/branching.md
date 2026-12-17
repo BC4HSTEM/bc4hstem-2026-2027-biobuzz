@@ -2,13 +2,20 @@
 
 ```
 main                                   shared code, simulator wiring, CI     ← maintainers merge
- ├─ bots/mentors/main                  the mentor bot's code                 ← bot leads + maintainers merge
- │    └─ bots/mentors/feature/<feature>
+ ├─ bots/mentors/green/main            the mentors' copy of the green bot   ← bot leads + maintainers merge
+ │    └─ bots/mentors/green/feature/<feature>
+ ├─ bots/mentors/orange/main           the mentors' copy of the orange bot (tank drive)
+ │    └─ bots/mentors/orange/feature/<feature>
  ├─ bots/green/main
  │    └─ bots/green/feature/<feature>
  └─ bots/orange/main
       └─ bots/orange/feature/<feature>
 ```
+
+Each real robot has a **mentor bot**: the mentors' version of the same robot, built on the shared
+mechanisms architecture (Robot, RobotOpMode, `mechanisms/`, Pedro Pathing). Students can compare it with
+their own branch, and mentors can walk a team through a change on it first. Its robot profile is
+`robot-profiles/mentors-<bot>.json`, so it drives like the real robot in the simulator.
 
 ## Rules
 1. **Nobody pushes directly** to `main` or any `bots/<bot>/main`. Every change arrives through a **pull request (PR)**.
@@ -22,8 +29,8 @@ main                                   shared code, simulator wiring, CI     ←
 | Branch | Needs | Who can merge |
 |---|---|---|
 | `main` | PR + 1 approval + robot checks passing | @hbostic, @soulreverie |
-| `bots/<bot>/main` | PR + 1 approval + robot checks passing | @ftc14169beta (lead, all bots), @hbostic, @soulreverie |
-| `bots/<bot>/feature/*` and other branches | nothing | anyone |
+| `bots/<bot>/main`, `bots/mentors/<bot>/main` | PR + 1 approval + robot checks passing | @ftc14169beta (lead, all bots), @hbostic, @soulreverie |
+| `bots/<bot>/feature/*`, `bots/mentors/<bot>/feature/*` and other branches | nothing | anyone |
 
 The rules apply to admins too: nobody pushes straight to `main` or `bots/<bot>/main`.
 Only the people above can create a new `bots/<bot>/main`, for example when a yellow bot joins.
@@ -34,11 +41,13 @@ Only the people above can create a new `bots/<bot>/main`, for example when a yel
 |---|---|---|
 | Shared | `<type>/<topic>` off `main` | `ci/season-checks`, `docs/season-setup` |
 | Robot main | `bots/<bot>/main` | `bots/orange/main` |
-| Robot feature | `bots/<bot>/feature/<feature>` | `bots/mentors/feature/shooter` |
+| Robot feature | `bots/<bot>/feature/<feature>` | `bots/green/feature/intake-rollers` |
+| Mentor bot main | `bots/mentors/<bot>/main` | `bots/mentors/orange/main` |
+| Mentor bot feature | `bots/mentors/<bot>/feature/<feature>` | `bots/mentors/green/feature/shooter` |
 
 Use lowercase and dashes, with no spaces. Git treats `Shooter` and `shooter` as different names, so stick to lowercase.
 
-> A step-by-step SourceTree guide (with screenshots) is coming in Step 6 of the platform plan.
+> Step by step in SourceTree: [SourceTree: branch, commit, pull request](sourcetree.md). New laptop? [Student setup](student-setup.md).
 
 ## The `lab` folder (simulator)
 `lab/` is a submodule: a pointer to one version of the simulator. Gradle sync turns on `submodule.recurse`, so switching branches and pulling update it automatically.

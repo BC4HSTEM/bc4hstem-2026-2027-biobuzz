@@ -37,7 +37,8 @@ jobs:
       - name: Send robot profiles to ShopTalk
         # A robot's branches send only that robot's profile; main sends all (ShopTalk keeps the robot's own copy).
         run: |
-          robot=$(printf '%s' "$GITHUB_REF_NAME" | sed -n 's#^bots/\([^/]*\)/.*#\1#p')
+          # bots/green/... -> green; bots/mentors/orange/... -> mentors-orange (the mentors' copy of a bot)
+          robot=$(printf '%s' "$GITHUB_REF_NAME" | sed -n -e 's#^bots/mentors/\([^/]*\)/.*#mentors-\1#p;t' -e 's#^bots/\([^/]*\)/.*#\1#p')
           files=$(ls robot-profiles/*.json 2>/dev/null || true)
           [ -n "$robot" ] && files=$(ls "robot-profiles/$robot.json" 2>/dev/null || true)
           if [ -z "$files" ]; then echo "No robot profiles."; exit 0; fi
