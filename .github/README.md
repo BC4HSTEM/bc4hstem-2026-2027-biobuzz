@@ -7,7 +7,7 @@ Robot code for the **BIOBUZZ** season, built on FIRST's FTC SDK **12.0**, with P
 ## Quick start
 1. **Clone with submodules.** In SourceTree, use *Clone* → `https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz.git`; SourceTree includes submodules automatically. From a terminal: `git clone --recurse-submodules https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz.git`
 2. **Open the folder in Android Studio** and wait for Gradle sync. The first sync downloads everything, including the simulator's JDK.
-3. **Switch to your robot's branch:** `bots/mentors/main`, `bots/green/main` or `bots/orange/main`. Then make a feature branch from it (see [branching](../docs/branching.md)).
+3. **Switch to your robot's branch:** `bots/green/main` or `bots/orange/main` (mentors: `bots/mentors/green/main` or `bots/mentors/orange/main`). Then make a feature branch from it (see [branching](../docs/branching.md)).
 4. **Run it:**
    - 🖥️ **Simulate Robot:** choose it in the run menu, then ▶ to run or 🐞 to debug. It opens on your branch's robot, built from `robot-profiles/<bot>.json`.
    - 🛠️ **Robot Workbench:** edit your robot's profile (motors, names, odometry) with a live drawing, then save and simulate.
