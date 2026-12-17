@@ -76,17 +76,17 @@
       "type": "camera",
       "name": "Webcam 1",
       "camera": {
-        "model": "Logitech webcam",
+        "model": "Logitech C920",
         "offsetXIn": 7.0,
         "offsetYIn": 0.0,
         "heightIn": 10.0,
         "headingDeg": 0.0,
         "pitchDeg": 0.0,
-        "fovDeg": 60.0,
+        "fovDeg": 70.0,
         "widthPx": 640,
         "heightPx": 480
       },
-      "notes": "A Logitech webcam (check which model: C270 about 55° view, C920 about 70°). check: where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. Not in TeamCode yet"
+      "notes": "Logitech C920 (about 70° across, 78° corner to corner). check: where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. Not in TeamCode yet"
     }
   ],
   "balls": {
