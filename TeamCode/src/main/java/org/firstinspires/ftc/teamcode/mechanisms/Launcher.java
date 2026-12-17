@@ -5,6 +5,7 @@ import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
@@ -27,10 +28,11 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
  *     Too slow falls short; too fast flies over. Either way the feeder waits.
  *   - Fixed speeds: just above the minimum, the way it has always worked on the real robot.
  *
- * @Config makes every "public static" value below show up in FTC Dashboard (192.168.43.1:8080/dash),
- * where you can change it while the robot runs. Changes there are lost at restart: type good values back here.
+ * @Config and @Configurable make every "public static" value below show up in FTC Dashboard
+ * (192.168.43.1:8080/dash) and Panels (192.168.43.1:8001), where you can change it while the robot runs. Changes there are lost at restart: type good values back here.
  */
-@Config
+@Config        // FTC Dashboard: 192.168.43.1:8080/dash
+@Configurable  // Panels: 192.168.43.1:8001
 public class Launcher {
 
     // ON = spin at the target speed, OFF = stop. on(), off() and toggle() switch it; periodic() acts on it.

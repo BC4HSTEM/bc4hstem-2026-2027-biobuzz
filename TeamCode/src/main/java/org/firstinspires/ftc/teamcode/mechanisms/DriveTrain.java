@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 import static com.pedropathing.ivy.commands.Commands.infinite;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
@@ -17,7 +18,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Config
+@Config        // FTC Dashboard: 192.168.43.1:8080/dash
+@Configurable  // Panels: 192.168.43.1:8001
 public class DriveTrain {
 
     // Below this speed (inches per second) the robot counts as stopped. The autos wait for it before shooting:
