@@ -4,7 +4,7 @@ name: Robot checks
 on:
   pull_request:
   push:
-    branches: [main, 'bots/*/main']
+    branches: [main, 'bots/*/main', 'bots/mentors/*/main']
   workflow_dispatch:
 
 jobs:
