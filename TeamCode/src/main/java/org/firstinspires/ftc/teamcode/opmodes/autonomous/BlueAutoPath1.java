@@ -96,19 +96,19 @@ public class BlueAutoPath1 extends RobotOpMode {
 
     @Override
     public void loop() {
-        robot.drivetrain.update();
-        Scheduler.execute();
-
-        telemetry.addData("x", robot.drivetrain.pose().x());
-        telemetry.addData("y", robot.drivetrain.pose().y());
-        telemetry.addData("heading", robot.drivetrain.pose().heading());
+        // RobotOpMode.loop() runs every mechanism (the drivetrain's periodic() updates Pedro's follower, so
+        // calling robot.drivetrain.update() here too would update it twice a loop) and sends robot.telemetry
+        // to the Driver Hub, FTC Dashboard and Panels. OpMode's own "telemetry" only reaches the Driver Hub.
+        robot.telemetry.addData("x", robot.drivetrain.pose().x());
+        robot.telemetry.addData("y", robot.drivetrain.pose().y());
+        robot.telemetry.addData("heading (deg)", Math.toDegrees(robot.drivetrain.pose().heading()));
 
         if (robot.drivetrain.currentPath() != null) {
-            telemetry.addData("Current path distance remaining", robot.drivetrain.distanceToEndpoint());
-            telemetry.addData("Path number", robot.drivetrain.pathIndex());
+            robot.telemetry.addData("Current path distance remaining", robot.drivetrain.distanceToEndpoint());
+            robot.telemetry.addData("Path number", robot.drivetrain.pathIndex());
         }
 
-        telemetry.update();
+        super.loop();
     }
 
     public Path path1() {

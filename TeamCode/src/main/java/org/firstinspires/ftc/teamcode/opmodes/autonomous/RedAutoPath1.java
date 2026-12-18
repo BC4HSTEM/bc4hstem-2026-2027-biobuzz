@@ -27,7 +27,11 @@ public class RedAutoPath1 extends RobotOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(58.924, 3.8229, 90);
+    // The start pose is the robot's CENTER. With its back against the wall the center is half the robot's length
+    // from the wall: 9 in for an 18 in robot. (It was y = 3.8, inside the wall: the robot couldn't be there, so
+    // every pose after it was 5 in off, the launcher thought the HIVE was 5 in farther than it was, and shot over.)
+    // [CHANGE] Measure our robot: y = half its length, front to back.
+    private final Pose start = poseFactory.of(58.924, 9.0, 90);
     private final Pose path1 = poseFactory.of(59.924,9.0576,90);
     private final Pose point2Start = poseFactory.of(59.924,9.0576, 90);
     //private final Pose point2Start = poseFactory.of(59.3417, 19.2915, 90);
@@ -106,19 +110,19 @@ public class RedAutoPath1 extends RobotOpMode {
 
     @Override
     public void loop() {
-        robot.drivetrain.update();
-        Scheduler.execute();
-
-        telemetry.addData("x", robot.drivetrain.pose().x());
-        telemetry.addData("y", robot.drivetrain.pose().y());
-        telemetry.addData("heading", robot.drivetrain.pose().heading());
+        // RobotOpMode.loop() runs every mechanism (the drivetrain's periodic() updates Pedro's follower, so
+        // calling robot.drivetrain.update() here too would update it twice a loop) and sends robot.telemetry
+        // to the Driver Hub, FTC Dashboard and Panels. OpMode's own "telemetry" only reaches the Driver Hub.
+        robot.telemetry.addData("x", robot.drivetrain.pose().x());
+        robot.telemetry.addData("y", robot.drivetrain.pose().y());
+        robot.telemetry.addData("heading (deg)", Math.toDegrees(robot.drivetrain.pose().heading()));
 
         if (robot.drivetrain.currentPath() != null) {
-            telemetry.addData("Current path distance remaining", robot.drivetrain.distanceToEndpoint());
-            telemetry.addData("Path number", robot.drivetrain.pathIndex());
+            robot.telemetry.addData("Current path distance remaining", robot.drivetrain.distanceToEndpoint());
+            robot.telemetry.addData("Path number", robot.drivetrain.pathIndex());
         }
 
-        telemetry.update();
+        super.loop();
     }
 
     public Path path1() {
