@@ -31,8 +31,10 @@ import java.util.List;
  *   2. Keep only clusters of our alliance's HIVE: their names start with RED or BLUE ("RED SCORING", "RED AUDIENCE").
  *   3. Of those, keep the nearest CELL, the one the turret aims at too.
  *   4. Remember its range (inches), bearing (degrees, + = to the left) and elevation, and show them in telemetry.
- * Other code asks seesHive(), getRangeInches() and getBearingDegrees(). Nothing steers from it yet: the turret
- * still aims from Pedro's pose. Comparing the two in telemetry is the first test.
+ *   5. Work out where the CELL is from the robot's center (forward and left, in inches), using where the lens
+ *      sits on the robot (CAMERA_FORWARD_IN and the values under it).
+ * Other code asks seesHive(), getRangeInches() and getBearingDegrees(). The turret uses hasNewSighting(),
+ * getCellForwardInches() and getCellLeftInches() to aim at the CELL the camera sees (see Turret).
  *
  * Tags move with the HIVE when it TIPS, so they say where the CELL is, not where the robot is on the field.
  *
@@ -68,6 +70,14 @@ public class Camera {
     // [TUNE] A sighting older than this counts as lost, so nothing acts on where the HIVE was a moment ago.
     public static double MAX_AGE_MS = 250;
 
+    // [CHANGE 3] Where the lens sits on the robot, from the robot's center (inches: + forward, + left), and which
+    // way it looks (degrees, + = turned left; 0 = straight ahead). These are for a camera fixed to the chassis,
+    // the same as the robot profile (robot-profiles/mentors-green.json). Measure them on the robot.
+    // A camera on the turret would turn with it: then the turret would need its own angle added here.
+    public static double CAMERA_FORWARD_IN = 7.0;
+    public static double CAMERA_LEFT_IN = 0.0;
+    public static double CAMERA_HEADING_DEG = 0.0;
+
     private final Telemetry telemetry;
     private VisionPortal portal = null;
     private AprilTagProcessor tags = null;
@@ -79,6 +89,9 @@ public class Camera {
     private double rangeInches = 0, bearingDegrees = 0, elevationDegrees = 0;
     private int percentFound = 0;
     private long seenAtNanos = 0;
+    // Step 5: the CELL from the robot's center, and whether this loop brought a new sighting.
+    private double cellForwardInches = 0, cellLeftInches = 0;
+    private boolean newSighting = false;
 
     public Camera(Robot robot) {
         telemetry = robot.telemetry;
@@ -120,6 +133,24 @@ public class Camera {
         return bearingDegrees;
     }
 
+    /**
+     * True only in the loop that brought a new sighting of our HIVE. The turret turns each new sighting into
+     * a spot on the field, using where the robot is right then.
+     */
+    public boolean hasNewSighting() {
+        return newSighting;
+    }
+
+    /** How far in front of the robot's center the CELL is, in inches, at the last sighting (- = behind). */
+    public double getCellForwardInches() {
+        return cellForwardInches;
+    }
+
+    /** How far left of the robot's center the CELL is, in inches, at the last sighting (- = to the right). */
+    public double getCellLeftInches() {
+        return cellLeftInches;
+    }
+
     /** Saves the next picture (without outlines) as VisionPortal-<name>.png, for the notebook. */
     public void saveSnapshot(String name) {
         if (portal != null) portal.saveNextFrameRaw(name);
@@ -134,6 +165,7 @@ public class Camera {
 
     public Command periodic() {
         return infinite(() -> {
+            newSighting = false;
             if (tags == null) return;   // no camera on this robot
 
             // DECIMATION can change in FTC Dashboard: hand the new value to the processor when it does.
@@ -165,6 +197,16 @@ public class Camera {
                     elevationDegrees = nearest.ftcPose.elevation;
                     percentFound = nearest.percentClusterFound;
                     seenAtNanos = System.nanoTime();
+                    newSighting = true;
+
+                    // Step 5: ftcPose.y is how far ahead of the lens the CELL is, ftcPose.x how far to the right
+                    // (inches, flat on the floor; height is ftcPose.z and doesn't matter for aiming sideways).
+                    // Turn that by the way the lens looks, then add where the lens sits.
+                    double ahead = nearest.ftcPose.y;
+                    double left = -nearest.ftcPose.x;
+                    double look = Math.toRadians(CAMERA_HEADING_DEG);
+                    cellForwardInches = CAMERA_FORWARD_IN + ahead * Math.cos(look) - left * Math.sin(look);
+                    cellLeftInches = CAMERA_LEFT_IN + ahead * Math.sin(look) + left * Math.cos(look);
                 }
             }
 

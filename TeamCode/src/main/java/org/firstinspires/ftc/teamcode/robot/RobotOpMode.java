@@ -21,15 +21,16 @@ public abstract class RobotOpMode extends OpMode {
 
         // Each mechanism's periodic() is a command that runs every loop until the OpMode stops.
         // The turret runs after the launcher; the launcher reads the turret's distance from the loop
-        // before, which is 20 ms or so old: close enough.
+        // before, which is 20 ms or so old: close enough. The camera runs before the turret, so the turret
+        // aims with this loop's sighting.
         schedule(
                 robot.drivetrain.periodic(),
                 robot.intake.periodic(),
                 robot.feeder.periodic(),
                 robot.pusher.periodic(),
                 robot.launcher.periodic(),
-                robot.turret.periodic(),
-                robot.camera.periodic()
+                robot.camera.periodic(),
+                robot.turret.periodic()
         );
     }
 
