@@ -1,6 +1,7 @@
 #!/bin/sh
-# PARTY commit check. Git runs this before every commit and passes the message file as $1.
-# The PR check on GitHub runs the same file, so both give the same answer.
+# PARTY commit tips. Git runs this before every commit and passes the message file as $1; the PR check on
+# GitHub runs the same file. It never stops a commit: it only prints tips. A commit whose first line looks
+# like  R(area): summary  shows up in the ShopTalk notebook; any other commit is kept but left out of it.
 
 msg=$(grep -v '^#' "$1")                          # drop the comment lines git adds
 first=$(printf '%s\n' "$msg" | sed -n '/./{p;q;}') # first non-blank line
@@ -10,35 +11,31 @@ case "$first" in
   Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
 esac
 
-fail() {
-  echo ""
-  echo "PARTY check: $1"
-  echo "  Your first line: $first"
-  echo ""
-  echo "Example:"
-  echo "  R(auto): place robot at the chosen start during INIT"
-  echo ""
-  echo "  Did: what you changed"
-  echo ""
-  echo "Letters: P Pinpoint the Problem, A Analyze & Brainstorm, R Rapid Prototype & Build,"
-  echo "         T Test & Measure, Y Ask why! Reflect & Iterate (needs a Root cause: line)."
-  echo "Template: docs/party-commit.txt"
-  echo "Fix the message and commit again."
-  exit 1
-}
+tips=""
+tip() { tips="$tips
+  - $1"; }
 
-printf '%s\n' "$first" | grep -Eq '^[PARTY]\([A-Za-z0-9/_-]+\): .+' \
-  || fail "the first line must look like  R(subsystem): summary"
+if ! printf '%s\n' "$first" | grep -Eq '^[PARTY]\([A-Za-z0-9/_-]+\): .+'; then
+  tip "To show in the ShopTalk notebook, start with a PARTY letter, the part of the robot and a summary:  R(intake): widen the roller gap"
+elif printf '%s\n' "$first" | grep -Eiq '^.\(subsystem\)|: *summary *$'; then
+  tip "Swap the template's words for real ones: the part of the robot in the brackets, what you did after the colon."
+fi
 
-# The template's placeholder words left in: R(subsystem): ... or ...: summary
-printf '%s\n' "$first" | grep -Eiq '^.\(subsystem\)|: *summary *$' \
-  && fail "replace the template's placeholder words: the part of the robot goes in the brackets, a real summary after the colon"
-
-printf '%s\n' "$msg" | grep -Eq '^(Problem|Did|Result|Next):[[:space:]]*[^[:space:]]' \
-  || fail "fill in at least one of the Problem:, Did:, Result:, Next: lines"
+printf '%s\n' "$msg" | grep -Eq '^(Problem|Did|Result|Next|Root cause):[[:space:]]*[^[:space:]]' \
+  || tip "Optional: a Problem:, Did:, Result: or Next: line tells the notebook what happened."
 
 case "$first" in
   Y*) printf '%s\n' "$msg" | grep -Eq '^Root cause:[[:space:]]*[^[:space:]]' \
-        || fail "a Y commit needs Why1: to Why5: lines and a Root cause: line" ;;
+        || tip "Optional for Y (Ask why!): a Root cause: line says what was really wrong." ;;
 esac
+
+if [ -n "$tips" ]; then
+  echo ""
+  echo "PARTY tips (your commit is saved either way):$tips"
+  echo "  Letters: P Pinpoint the Problem, A Analyze & Brainstorm, R Rapid Prototype & Build,"
+  echo "           T Test & Measure, Y Ask why! Reflect & Iterate. Template: docs/party-commit.txt"
+  echo ""
+  # The PR check reads this to show the tips as notes on the pull request.
+  [ -n "$PARTY_TIPS_FILE" ] && printf '%s\n' "$tips" > "$PARTY_TIPS_FILE"
+fi
 exit 0
