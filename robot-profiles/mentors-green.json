@@ -86,7 +86,7 @@
         "widthPx": 640,
         "heightPx": 480
       },
-      "notes": "Logitech C920 (about 70° across, 78° corner to corner). check: where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. Not in TeamCode yet"
+      "notes": "Logitech C920 (about 70° across, 78° corner to corner). check: where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. In TeamCode: mechanisms/Camera.java"
     }
   ],
   "balls": {
