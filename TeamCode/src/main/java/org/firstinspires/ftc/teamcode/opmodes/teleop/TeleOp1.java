@@ -88,6 +88,11 @@ public class TeleOp1 extends RobotOpMode {
             Launcher.USE_DISTANCE_TABLE = !Launcher.USE_DISTANCE_TABLE;
         }
 
+        // BACK saves the camera's next picture for the notebook (robot: /sdcard; simulator: Pictures/Partytime lab).
+        if(gamepad1.backWasPressed()){
+            robot.camera.saveSnapshot("teleop-" + System.currentTimeMillis());
+        }
+
         telemetry.addData("Intake Velocity", "in the loop");
         telemetry.update();
 

@@ -28,7 +28,8 @@ public abstract class RobotOpMode extends OpMode {
                 robot.feeder.periodic(),
                 robot.pusher.periodic(),
                 robot.launcher.periodic(),
-                robot.turret.periodic()
+                robot.turret.periodic(),
+                robot.camera.periodic()
         );
     }
 
@@ -52,6 +53,8 @@ public abstract class RobotOpMode extends OpMode {
         if (isAuto() && robot != null) {
             Path.getInstance().setFinalAutoPose(robot.drivetrain.follower.pose());
         }
+        // Let go of the webcam, so the next OpMode can open it.
+        if (robot != null) robot.camera.close();
     }
 
     /** True for OpModes marked @Autonomous (every auto), false for TeleOps. */

@@ -23,6 +23,7 @@ public class Robot {
     public final LEDs leds;
     //public final Blocker blocker;
     public final Turret turret;
+    public final Camera camera;
     //public final TapeSensor tapeSensor;
 
     public Robot(OpMode opMode) {
@@ -47,6 +48,7 @@ public class Robot {
         //blocker = new Blocker(this);
         feeder = new Feeder(this);
         leds = new LEDs(this); // the Blinkin; the robot still runs if "leds" isn't in the configuration
+        camera = new Camera(this); // the webcam; the robot still runs if "Webcam 1" isn't in the configuration
         //tapeSensor = new TapeSensor(this);
     }
 
