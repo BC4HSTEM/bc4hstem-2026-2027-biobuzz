@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
  * The orange bot's TeleOp: the starter bot's controls (BioBuzzStarterbotTeleop) in the mechanisms architecture.
  *
  *   left stick up/down   drive forward / back
+ *   left bumper          drive slow mode scales speed
  *   right stick sideways turn
  *   right trigger        intake in      left trigger  intake out   (Intake reads these itself)
  *   hold right bumper    spin the launcher up; once it is fast enough AND the robot has stopped,
@@ -42,7 +43,7 @@ public class OrangeTeleOp extends RobotOpMode {
 
         // Arcade drive. The starter bot used rotate = right_stick_x with "left = forward + rotate", so
         // pushing right turned right. Pedro counts a left turn as positive, so the sign flips here.
-        robot.drivetrain.arcadeDrive(-gamepad1.left_stick_y, -gamepad1.right_stick_x);
+        robot.drivetrain.arcadeDrive(-gamepad1.left_stick_y, -gamepad1.right_stick_x, gamepad1.left_bumper);
 
         // Launcher: on while the right bumper is held (the starter bot's way).
         boolean shooting = gamepad1.right_bumper;

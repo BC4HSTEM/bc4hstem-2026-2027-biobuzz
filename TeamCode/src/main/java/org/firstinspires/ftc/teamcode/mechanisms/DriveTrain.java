@@ -8,8 +8,6 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -23,6 +21,8 @@ public class DriveTrain {
     // Below this speed (inches per second) the robot counts as stopped. The autos wait for it before shooting:
     // a ball leaves with the robot's own speed added, so a robot still rolling toward the HIVE overshoots.
     public static double STILL_IN_PER_S = 2.0;
+    public static double SLOW_SCALE = 0.4;
+
 
     // The orange bot's two drive motors live inside Pedro's follower (pedro/Tank, set up in pedro/Constants).
     public final Follower follower;
@@ -39,9 +39,12 @@ public class DriveTrain {
      * forward: -1 (full back) to 1 (full ahead). turn: positive turns left (counter-clockwise), like Pedro.
      * A tank robot can't strafe, so Pedro's sideways power is always 0. Pedro's Tank works out
      * left = forward - turn and right = forward + turn, the starter bot's formula with the turn sign flipped.
+     * SLOW mode option added, falls back to full speed.
      */
-    public void arcadeDrive(double forward, double turn){
-        follower.manual(forward, 0, turn);
+    public void arcadeDrive(double forward, double turn, boolean slow){
+        double scale;
+        scale = slow ? SLOW_SCALE : 1.0;
+        follower.manual(forward * scale, 0, turn * scale);
         update();
     }
 
