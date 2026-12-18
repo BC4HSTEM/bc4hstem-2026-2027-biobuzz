@@ -40,7 +40,9 @@ if (file('.git').exists()) {
 // Set for this clone on every sync:
 //   commit.template -> docs/party-commit.txt (full path: SourceTree ignores a relative one)
 //   core.hooksPath  -> .githooks, so .githooks/commit-msg checks every commit
-if (file('.git').exists() && file('docs/party-commit.txt').exists()) {
+// Only in a normal clone: in a git worktree .git is a file, and the clone's config is shared, so a worktree
+// would point every SourceTree commit box at its own folder (gone once the worktree is removed).
+if (file('.git').isDirectory() && file('docs/party-commit.txt').exists()) {
     def template = file('docs/party-commit.txt').absolutePath.replace('\\', '/')
     [['commit.template', template], ['core.hooksPath', '.githooks']].each { key, value ->
         providers.exec { commandLine 'git', 'config', key, value; ignoreExitValue = true }.result.get()
