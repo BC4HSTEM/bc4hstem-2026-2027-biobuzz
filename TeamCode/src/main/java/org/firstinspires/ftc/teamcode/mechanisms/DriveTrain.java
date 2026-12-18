@@ -18,10 +18,8 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 public class DriveTrain {
 
-    private DcMotor frontLeftDrive = null;
-    private DcMotor backLeftDrive = null;
-    private DcMotor frontRightDrive = null;
-    private DcMotor backRightDrive = null;
+    // The orange bot is a two-wheel tank. Its drive motors (backLeft, backRight) live inside Pedro's follower
+    // (pedro/Tank, set up in pedro/Constants and pedro/TankConfig).
     public final Follower follower;
     private final Telemetry telemetry;
 
@@ -31,14 +29,19 @@ public class DriveTrain {
         telemetry = robot.telemetry;
     }
 
-    public void mecanumDrive(double forward, double strafe, double turn){
-
-        follower.manual(
-                forward,
-                strafe,
-                turn
-        );
+    /**
+     * Arcade drive, the way the starter bot drives: forward and back, and turn.
+     * forward: -1 (full back) to 1 (full ahead). turn: positive turns left (counter-clockwise), like Pedro.
+     * A tank robot can't strafe, so Pedro's sideways power is always 0.
+     */
+    public void arcadeDrive(double forward, double turn){
+        follower.manual(forward, 0, turn);
         update();
+    }
+
+    /** Kept so the TeleOp's three-stick call still works. A tank can't strafe, so strafe is ignored. */
+    public void mecanumDrive(double forward, double strafe, double turn){
+        arcadeDrive(forward, turn);
     }
 
     public Pose pose() {

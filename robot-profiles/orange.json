@@ -4,20 +4,21 @@
   "name": "Orange Bot",
   "color": "#ff8a3d",
   "season": "2026-2027 BioBuzz",
-  "notes": "Hardware names must match TeamCode and the Driver Hub configuration. Motor models marked 'check' are best guesses: confirm them on the real robot.",
+  "notes": "The real orange bot is the FTC starter bot: two-wheel tank drive (backLeft, backRight) with encoders on the drive motors and no odometry pods. Hardware names must match TeamCode and the Driver Hub configuration. Values marked 'check' are guesses: confirm them on the real robot.",
   "drivetrain": {
-    "type": "mecanum",
+    "type": "tank",
     "motorType": "Gobilda192",
     "motors": {
-      "frontLeft": "frontLeft",
-      "frontRight": "frontRight",
-      "backLeft": "backLeft",
-      "backRight": "backRight"
-    }
+      "left": "backLeft",
+      "right": "backRight"
+    },
+    "wheelDiameterIn": 3.78,
+    "trackWidthIn": 16.0,
+    "reversedMotor": "right",
+    "notes": "check: drive motor model (guessed goBILDA 312 RPM), wheel size (guessed 96 mm) and track width (guessed 16 in)"
   },
   "localizer": {
-    "type": "pinpoint",
-    "name": "odo"
+    "type": "driveEncoders"
   },
   "mechanisms": [
     {
