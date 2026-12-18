@@ -40,7 +40,9 @@ public class Robot {
         intake = new Intake(this, (() -> opMode.gamepad1.left_trigger), (() -> - opMode.gamepad1.right_trigger));
         pusher = new Pusher(this);
         launcher = new Launcher(this);
-        // The turret must come after the drivetrain: its constructor keeps robot.drivetrain to read the pose.
+        camera = new Camera(this); // the webcam; the robot still runs if "Webcam 1" isn't in the configuration
+        // The turret must come after the drivetrain and the camera: its constructor keeps both, to read the
+        // pose and the camera's sightings.
         turret = new Turret(this);
         // Every OpMode (TeleOp and the autos) picks the launcher speed from the distance table, using the
         // turret's distance to the HIVE. "::" passes the method, so the launcher asks for the latest distance each loop.
@@ -48,7 +50,6 @@ public class Robot {
         //blocker = new Blocker(this);
         feeder = new Feeder(this);
         leds = new LEDs(this); // the Blinkin; the robot still runs if "leds" isn't in the configuration
-        camera = new Camera(this); // the webcam; the robot still runs if "Webcam 1" isn't in the configuration
         //tapeSensor = new TapeSensor(this);
     }
 
