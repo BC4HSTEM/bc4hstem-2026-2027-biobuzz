@@ -34,7 +34,7 @@ Edit in Android Studio, then run **Simulate Robot** and check it does what you m
    The first letter is the PARTY step: **P** Pinpoint the Problem, **A** Analyze & Brainstorm, **R** Rapid Prototype & Build, **T** Test & Measure, **Y** Ask why! Reflect & Iterate. A **Y** commit also needs a `Root cause:` line.
 4. Tick **Push changes immediately to origin**, then click **Commit**.
 
-If the commit is refused with "PARTY check:", read the message, fix the first line and commit again. Your commits also show up in the ShopTalk notebook, so write them for a judge to read.
+The template is a helper, not a gate: nothing stops a commit. No template in the box? Type the first line yourself. Commits that start like `R(intake): …` show up in the ShopTalk notebook, so write them for a judge to read; others are kept but left out of it, and you may see "PARTY tips" saying so.
 
 ## 5. Open a pull request
 1. Click **Create Pull Request** in SourceTree, or open the repo on GitHub and click **Compare & pull request** on the yellow banner.
@@ -44,7 +44,7 @@ If the commit is refused with "PARTY check:", read the message, fix the first li
 
 ## 6. Checks and review
 - **APK + simulator**: the robot app builds and the simulator compiles.
-- **PARTY commit messages**: every commit has the PARTY format.
+- **PARTY commit messages**: never fails. A commit that won't show in the ShopTalk notebook gets a note under **Details**.
 - One reviewer approves (your bot lead or a mentor), then they merge.
 
 A red check? Click **Details** to see why, fix it on the same branch, commit and push again. The pull request updates itself.
