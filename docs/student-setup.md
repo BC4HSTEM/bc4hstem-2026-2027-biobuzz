@@ -47,6 +47,7 @@ Follow [SourceTree: branch, commit, pull request](sourcetree.md).
 |---|---|
 | SourceTree lists `lab` as a change | Don't commit it. Click **Terminal** in SourceTree and run `git submodule update`. |
 | Gradle sync fails on the first try | **File → Sync Project with Gradle Files** once more. Downloads sometimes time out. |
-| The commit box is empty, no PARTY template | Just type the message; nothing stops the commit. To get the template back: Gradle sync once, then close and reopen SourceTree. Still empty? Click **Terminal** in SourceTree and run `git config commit.template "$(pwd)/docs/party-commit.txt"` (Windows: `git config commit.template "%cd%/docs/party-commit.txt"`). |
+| The commit box is empty, no PARTY template (Mac) | Nothing stops the commit; type the message. To get the template back: Gradle sync once, then close and reopen SourceTree. Still empty? Click **Terminal** in SourceTree and run `git config commit.template "$(pwd)/docs/party-commit.txt"`. |
+| The commit box is always empty (Windows) | SourceTree for Windows never fills in the template, even when git has it. Click **Terminal** in SourceTree and run `clip < docs/party-commit.txt`, then click in the commit box and press Ctrl+V. After one PARTY commit on this computer, the **clock** button by the commit box lists it: pick it and change the words. (Just checking git has it? `GIT_EDITOR='cat "$1"; false #' git commit --allow-empty` prints the template and commits nothing.) |
 | "PARTY tips" when you commit | Your commit is saved. The tips say how to make it show in the ShopTalk notebook next time, for example `R(intake): widen roller gap`. |
 | The simulator says an OpMode isn't supported | **Simulator Compatibility Report** in the run menu lists what runs and why. |
