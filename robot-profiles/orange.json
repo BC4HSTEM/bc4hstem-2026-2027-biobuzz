@@ -14,12 +14,12 @@
     },
     "wheelDiameterIn": 3.78,
     "trackWidthIn": 16.0,
-    "reversedMotor": "right",
-    "notes": "check: drive motor model (guessed goBILDA 312 RPM), wheel size (guessed 96 mm) and track width (guessed 16 in)"
+    "reversedMotor": "right"
   },
   "localizer": {
     "type": "driveEncoders"
   },
+  "batteryVolts": 12.0,
   "mechanisms": [
     {
       "type": "motor",
@@ -42,11 +42,14 @@
     {
       "type": "crservo",
       "name": "windMill",
+      "maxDegreesPerSecond": 360.0,
       "notes": "feeder"
     },
     {
       "type": "servo",
-      "name": "pusher"
+      "name": "pusher",
+      "rangeDegrees": 270.0,
+      "secondsPer60Degrees": 0.14
     }
   ],
   "balls": {
