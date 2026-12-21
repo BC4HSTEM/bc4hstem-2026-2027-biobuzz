@@ -46,6 +46,8 @@ Follow [SourceTree: branch, commit, pull request](sourcetree.md).
 | You see | Do this |
 |---|---|
 | SourceTree lists `lab` as a change | Don't commit it. Click **Terminal** in SourceTree and run `git submodule update`. |
+| The `lab` folder is empty, or Gradle sync can't find `lab/simulation` | Click **Terminal** in SourceTree, run `git submodule update --init --recursive`, then sync Gradle again. |
+| A new simulator feature (for example a new motor) isn't in the Workbench | Your bot branch doesn't have that lab version yet. Gradle sync never updates `lab`. Ask a maintainer to sync it in ([Updating the simulator](branching.md#updating-the-simulator)), then pull and sync Gradle. |
 | Gradle sync fails on the first try | **File → Sync Project with Gradle Files** once more. Downloads sometimes time out. |
 | The commit box is empty, no PARTY template (Mac) | Nothing stops the commit; type the message. To get the template back: Gradle sync once, then close and reopen SourceTree. Still empty? Click **Terminal** in SourceTree and run `git config commit.template "$(pwd)/docs/party-commit.txt"`. |
 | The commit box is always empty (Windows) | SourceTree for Windows never fills in the template, even when git has it. Click **Terminal** in SourceTree and run `clip < docs/party-commit.txt`, then click in the commit box and press Ctrl+V. After one PARTY commit on this computer, the **clock** button by the commit box lists it: pick it and change the words. (Just checking git has it? `GIT_EDITOR='cat "$1"; false #' git commit --allow-empty` prints the template and commits nothing.) |
