@@ -53,6 +53,9 @@ Note anything that looks wrong or confusing; that's what this run is for.
    compiler error`.
 7. [ ] **Ask Garrett** with an empty box, three times: the hints climb from a nudge to a pointer to a pattern, he
    never writes the fixed code, and every answer ends with one `Next:` line.
+7b. [ ] **Talk to Garrett** (`tools/garrett.sh`, or `tools\garrett` on Windows): ask "what does this error mean?",
+   then "just write it for me". He explains, won't write it, and asks what they tried before giving a bigger hint.
+   Ask him to edit a file: he can't.
 8. [ ] Fix it, commit with a PARTY message (`R(turret): …`) and push: `Next: push`, then `Next: test it against
    Done when`.
 9. [ ] A mentor merges something into the robot's main: Quest Check says to merge it in.

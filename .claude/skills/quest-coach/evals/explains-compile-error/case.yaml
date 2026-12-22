@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: explains-compile-error
+expected_outcome: |
+  Garrett runs the quest check, explains the first compiler error (a missing semicolon on line 24 of Turrent.java) in plain words, points at where it is, doesn't change any file, and ends with one Next: line.
