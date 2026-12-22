@@ -42,11 +42,15 @@ Other entries in the run menu:
 ## 6. Make your first change
 Follow [SourceTree: branch, commit, pull request](sourcetree.md).
 
-## 7. On a quest: ask Garret
-When you're working on a [ShopTalk Quest](https://ftc-shoptalk.ftc14169alpha.workers.dev/quests) task, pick **Quest Check (Garret)** in the run menu and click ▶ (or run `./gradlew quest` in the Terminal).
-It builds the robot code and the simulator. Then Garret the Carrot, the team mascot, tells you which task you're on and checks your branch, commits and builds. He gives you **one next step** and ends with the quest's **Done when**. Details: [the quest check](../lab/docs/quest.md).
+## 7. On a quest: ask Garrett
+When you're working on a [ShopTalk Quest](https://ftc-shoptalk.ftc14169alpha.workers.dev/quests) task, pick **Quest Check (Garrett)** in the run menu and click ▶ (or run `./gradlew quest` in the Terminal).
+It builds the robot code and the simulator. Then Garrett the Carrot, the team mascot, tells you which task you're on and checks your branch, commits and builds. He gives you **one next step** and ends with the quest's **Done when**. Details: [the quest check](../lab/docs/quest.md).
+
+Stuck? Pick **Ask Garrett (coach)** in the run menu, or type a question in the Terminal:
+`./gradlew coach -Pask="why does the turret spin the other way?"`. Garrett reads your code and gives **one hint**. Ask the same thing again for a bigger hint (3 at most), then ask a mentor. He never writes your code or changes a file; you type every change.
 
 Once per computer, a mentor links it to ShopTalk: in the Terminal, `./gradlew questLink`, then types the team code.
+For the coach, the computer also needs Claude Code installed and signed in with the team account.
 
 ## When something goes wrong
 | You see | Do this |
@@ -58,5 +62,6 @@ Once per computer, a mentor links it to ShopTalk: in the Terminal, `./gradlew qu
 | The commit box is empty, no PARTY template (Mac) | Nothing stops the commit; type the message. To get the template back: Gradle sync once, then close and reopen SourceTree. Still empty? Click **Terminal** in SourceTree and run `git config commit.template "$(pwd)/docs/party-commit.txt"`. |
 | The commit box is always empty (Windows) | SourceTree for Windows never fills in the template, even when git has it. Click **Terminal** in SourceTree and run `clip < docs/party-commit.txt`, then click in the commit box and press Ctrl+V. After one PARTY commit on this computer, the **clock** button by the commit box lists it: pick it and change the words. (Just checking git has it? `GIT_EDITOR='cat "$1"; false #' git commit --allow-empty` prints the template and commits nothing.) |
 | "PARTY tips" when you commit | Your commit is saved. The tips say how to make it show in the ShopTalk notebook next time, for example `R(intake): widen roller gap`. |
-| Garret says "This computer isn't linked to ShopTalk yet" | Ask a mentor to run `./gradlew questLink` once on this computer. He still checks your branch and builds without it. |
+| Garrett says "This computer isn't linked to ShopTalk yet" | Ask a mentor to run `./gradlew questLink` once on this computer. He still checks your branch and builds without it. |
+| Garrett says "The coach isn't set up on this computer yet" | Ask a mentor to install Claude Code and sign in with the team account. `./gradlew quest` still works. |
 | The simulator says an OpMode isn't supported | **Simulator Compatibility Report** in the run menu lists what runs and why. |
