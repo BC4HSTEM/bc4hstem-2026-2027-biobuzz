@@ -4,6 +4,7 @@ About 45 minutes the first time, mostly downloads. Do it on Wi‑Fi. Ask a mento
 
 ## 1. Accounts
 - A **GitHub** account. Send your username to a mentor so you're added to BC4HSTEM.
+- On a shared team computer you get your **own copy of the code** with your own GitHub login. A mentor sets it up: [Dev computer checklist](dev-computer-checklist.md#2-each-student-on-a-shared-computer).
 
 ## 2. Install
 | Tool | Get it from | Notes |
@@ -63,5 +64,7 @@ For the coach, the computer also needs Claude Code installed and signed in with 
 | The commit box is always empty (Windows) | SourceTree for Windows never fills in the template, even when git has it. Click **Terminal** in SourceTree and run `clip < docs/party-commit.txt`, then click in the commit box and press Ctrl+V. After one PARTY commit on this computer, the **clock** button by the commit box lists it: pick it and change the words. (Just checking git has it? `GIT_EDITOR='cat "$1"; false #' git commit --allow-empty` prints the template and commits nothing.) |
 | "PARTY tips" when you commit | Your commit is saved. The tips say how to make it show in the ShopTalk notebook next time, for example `R(intake): widen roller gap`. |
 | Garrett says "This computer isn't linked to ShopTalk yet" | Ask a mentor to run `./gradlew questLink` once on this computer. He still checks your branch and builds without it. |
+| The SourceTree buttons say "Not logged in" but `./gradlew coach` in the Terminal works | Quit SourceTree and open it again from the Dock or Start menu, not from a terminal. |
+| No **Quest Check** or **Ask Garrett** under Actions → Custom Actions | A mentor adds them once per computer: [Quest buttons](sourcetree.md#quest-buttons-quest-check-and-ask-garrett). |
 | Garrett says "The coach isn't set up on this computer yet" | Ask a mentor to install Claude Code and sign in with the team account. `./gradlew quest` still works. |
 | The simulator says an OpMode isn't supported | **Simulator Compatibility Report** in the run menu lists what runs and why. |
