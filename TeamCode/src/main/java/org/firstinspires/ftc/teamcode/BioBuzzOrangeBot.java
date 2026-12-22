@@ -68,7 +68,8 @@ public class BioBuzzOrangeBot extends OpMode {
 
         /*
          * Initialize the hardware variables. Note that the strings used here as parameters
-         * to 'get' must correspond to the names assigned during the robot configuration
+         * to 'get' must correspond to the names assigned duri
+         * ng the robot configuration
          * step.
          */
         leftDrive = hardwareMap.get(DcMotor.class, "backLeft"); // port 0
@@ -247,7 +248,7 @@ public class BioBuzzOrangeBot extends OpMode {
             windmillServo.setPower(0);
         }
     }
- 
+
 
 }
 
