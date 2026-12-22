@@ -243,9 +243,6 @@ public class BioBuzzOrangeBot extends OpMode {
         if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(1);
             intakePower += 0.5;
-            //Add Left and Right Intake servo added to set power.
-            leftIntakeServo.setPower(1);
-            rightIntakeServo.setPower(1);
         } else {
             windmillServo.setPower(0);
         }
