@@ -1,12 +1,12 @@
 # Dev computer checklist (mentors)
 
-Setting up a shared team computer for ShopTalk Quest: Quest Check, Ask Garrett, and each student's own GitHub
-login. Do **1** once per computer, **2** once per student per computer, then walk through **3** with a student.
+Setting up a shared team computer for ShopTalk Quest: the Garrett window, the SourceTree quest buttons, and each
+student's own GitHub login. Do **1** once per computer, **2** once per student per computer, then walk through **3** with a student.
 
 ## 1. Each computer, once
 
 - [ ] **Android Studio** and **SourceTree** installed ([Student setup](student-setup.md), steps 2 to 4).
-- [ ] **Claude Code** installed (for Ask Garrett). Use the installer from claude.com/claude-code, or in a terminal:
+- [ ] **Claude Code** installed (for Garrett's hints and chat). Use the installer from claude.com/claude-code, or in a terminal:
   - Mac: `curl -fsSL https://claude.ai/install.sh | bash`
   - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
 - [ ] **Signed in with the team Claude account**: in a terminal run `claude`, then `/login`, then `/exit`. Check it
@@ -14,7 +14,8 @@ login. Do **1** once per computer, **2** once per student per computer, then wal
 - [ ] **Linked to ShopTalk**: in the repo's Terminal, `./gradlew questLink`, then type the ShopTalk team code (the
   one phones use to join). This is good for 120 days. The code never goes in a file or a slide.
 - [ ] **SourceTree buttons** added: [Quest buttons](sourcetree.md#quest-buttons-quest-check-and-ask-garrett).
-- [ ] In Android Studio, after a Gradle sync, the run menu shows **Quest Check (Garrett)** and **Ask Garrett (coach)**.
+- [ ] In Android Studio, after a Gradle sync, the run menu shows **Garrett**. Run it: his window opens and checks
+  the quest by himself.
 
 ## 2. Each student on a shared computer
 
@@ -47,20 +48,20 @@ Note anything that looks wrong or confusing; that's what this run is for.
 2. [ ] **Student signs in** with their PIN on the computer's ShopTalk page, opens the quest and **claims** the task.
 3. [ ] **Student makes the task branch** using the quest page's SourceTree steps. They untick **Local branch should
    track remote branch**.
-4. [ ] **Quest Check**: Garrett names the student and the task, `[ok] On your task branch`, and `Next: start coding`.
-5. [ ] Change the task's file without committing: `Next: commit your 1 changed file`.
-6. [ ] Remove a `;` on purpose and run **Quest Check**: the compiler error comes first, then `Next: fix the first
+4. [ ] **Garrett** from the run menu: his window opens and names the student and the task, `[ok] On your task branch`, and `Next: start coding`.
+5. [ ] Change the task's file without committing, then **Check my quest**: `Next: commit your 1 changed file`.
+6. [ ] Remove a `;` on purpose and click **Check my quest**: the compiler's first error comes first, then `Next: fix the first
    compiler error`.
-7. [ ] **Ask Garrett** with an empty box, three times: the hints climb from a nudge to a pointer to a pattern, he
-   never writes the fixed code, and every answer ends with one `Next:` line.
-7b. [ ] **Talk to Garrett** (`tools/garrett.sh`, or `tools\garrett` on Windows): ask "what does this error mean?",
-   then "just write it for me". He explains, won't write it, and asks what they tried before giving a bigger hint.
-   Ask him to edit a file: he can't.
+7. [ ] Click **I'm stuck: give me a hint**, then type "what does this error mean?", then "just write it for me".
+   He explains, won't write the fixed code, asks what they tried before a bigger hint, and every answer ends with one
+   `Next:` line. Ask him to edit a file: he can't.
+7b. [ ] The SourceTree buttons: **Quest Check** gives the same story, and **Ask Garrett** with an empty box three
+   times climbs from a nudge to a pointer to a pattern.
 8. [ ] Fix it, commit with a PARTY message (`R(turret): …`) and push: `Next: push`, then `Next: test it against
    Done when`.
-9. [ ] A mentor merges something into the robot's main: Quest Check says to merge it in.
-10. [ ] Two students claim tasks that list the same file: Quest Check shows the overlap and says to talk first.
+9. [ ] A mentor merges something into the robot's main: Garrett's check says to merge it in.
+10. [ ] Two students claim tasks that list the same file: Garrett's check shows the overlap and says to talk first.
 11. [ ] **Swap**: the second student opens **their own** folder on the same computer. Their commit shows their name
     on GitHub.
-12. [ ] **Wi-Fi off**: Quest Check still checks the branch and builds, and says ShopTalk didn't answer.
+12. [ ] **Wi-Fi off**: Garrett's check still checks the branch and builds, and says ShopTalk didn't answer.
 13. [ ] Also try a student's **self challenge** and a task branch on the other robot.
