@@ -39,6 +39,26 @@ Branches and half-finished work don't get mixed up either.
 - [ ] Open their folder in Android Studio and let Gradle sync finish (several minutes the first time).
 - [ ] In ShopTalk the student has their own **PIN** (from a mentor, shown once), so "who's at the keyboard" is right.
 
+### A student without a GitHub account
+
+For a student under 13 (GitHub's minimum age), or one who doesn't have an account yet, commits can still carry
+their name. Use a **plus address** on the team's Gmail: `ftc14169alpha+rae@gmail.com` (their first name after
+the `+`). Gmail delivers it to the team inbox. Don't write it as `rae-ftc14169alpha@gmail.com`: that's a different
+address someone else could sign up for.
+
+- [ ] **Clone** into their own folder as above, but with the URL of the account that pushes for them: a mentor's,
+  or the team account the mentors look after.
+- [ ] **Their name on commits**: their first name, and the plus address as the email. Commits show "Rae" in
+  SourceTree, the history and the notebook, but on GitHub her name isn't a link to a profile.
+- [ ] The repo is public, so the plus address appears in every commit. It shows the team Gmail address and their
+  first name, nothing else.
+- [ ] Later, when they have their own GitHub account (13 or older): they add the plus address under Settings →
+  Emails, a mentor clicks the link that arrives in the team inbox, and their old commits link to their profile.
+  Then switch their clone to their own username and noreply email (the steps above).
+
+A student 13 or older can also **sign up for GitHub with the plus address**. They get their own login, and every
+email from GitHub reaches the mentors.
+
 ## 3. Test the whole quest loop (with a student)
 
 Note anything that looks wrong or confusing; that's what this run is for.
