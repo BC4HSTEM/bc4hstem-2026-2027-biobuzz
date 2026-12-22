@@ -50,6 +50,8 @@ It builds the robot code and the simulator. Then Garrett the Carrot, the team ma
 Stuck? Pick **Ask Garrett (coach)** in the run menu, or type a question in the Terminal:
 `./gradlew coach -Pask="why does the turret spin the other way?"`. Garrett reads your code and gives **one hint**. Ask the same thing again for a bigger hint (3 at most), then ask a mentor. He never writes your code or changes a file; you type every change.
 
+Want to talk it through? In Android Studio's **Terminal** tab run `tools/garrett.sh` (Mac) or `tools\garrett` (Windows) and chat with Garrett. He can read your code and run the quest check, but he can't change a file. Type `/exit` when you're done. Chats are saved on this computer's login, so another student could reopen one: keep them about the robot.
+
 Once per computer, a mentor links it to ShopTalk: in the Terminal, `./gradlew questLink`, then types the team code.
 For the coach, the computer also needs Claude Code installed and signed in with the team account.
 
