@@ -7,7 +7,7 @@
   "notes": "Hardware names must match TeamCode and the Driver Hub configuration. Motor models marked 'check' are best guesses: confirm them on the real robot.",
   "drivetrain": {
     "type": "mecanum",
-    "motorType": "Gobilda192",
+    "motorType": "Gobilda509",
     "motors": {
       "frontLeft": "frontLeft",
       "frontRight": "frontRight",
@@ -19,17 +19,18 @@
     "type": "pinpoint",
     "name": "odo"
   },
+  "batteryVolts": 12.0,
   "mechanisms": [
     {
       "type": "motor",
       "name": "intake",
-      "motorType": "Gobilda192",
+      "motorType": "Gobilda509",
       "notes": "check: real intake motor"
     },
     {
       "type": "flywheel",
       "name": "launcher",
-      "motorType": "RevUltraPlanetaryOneToOne",
+      "motorType": "GobildaOneToOne",
       "flywheel": {
         "gearRatio": 1.0,
         "wheelDiameterMm": 96.0,
@@ -39,13 +40,16 @@
       "notes": "Autos and TeleOp both run at 1150 ticks/s. Top speed on 12.5 V is about 2920 ticks/s, so the unused auto speed of 3200 is out of reach. check: real motor, gearing, wheel size and spinning mass (wheel numbers are defaults)"
     },
     {
-      "type": "crservo",
-      "name": "windMill",
+      "type": "motor",
+      "name": "transfer",
+      "motorType": "Gobilda192",
       "notes": "feeder"
     },
     {
       "type": "servo",
-      "name": "pusher"
+      "name": "pusher",
+      "rangeDegrees": 270.0,
+      "secondsPer60Degrees": 0.14
     },
     {
       "type": "motor",
@@ -60,7 +64,7 @@
     "intake": "intake",
     "intakeSide": "back",
     "intakeWidthIn": 12.0,
-    "feeder": "windMill",
+    "feeder": "transfer",
     "degreesPerBall": 90.0,
     "gate": "pusher",
     "gateOpenAbove": 0.5,
