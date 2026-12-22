@@ -7,7 +7,7 @@
   "notes": "Hardware names must match TeamCode and the Driver Hub configuration. Motor models marked 'check' are best guesses: confirm them on the real robot.",
   "drivetrain": {
     "type": "mecanum",
-    "motorType": "Gobilda192",
+    "motorType": "Gobilda509",
     "motors": {
       "frontLeft": "frontLeft",
       "frontRight": "frontRight",
@@ -19,11 +19,12 @@
     "type": "pinpoint",
     "name": "odo"
   },
+  "batteryVolts": 12.0,
   "mechanisms": [
     {
       "type": "motor",
       "name": "intake",
-      "motorType": "Gobilda192",
+      "motorType": "GobildaOneToOne",
       "notes": "check: real intake motor"
     },
     {
@@ -39,8 +40,9 @@
       "notes": "Autos and TeleOp both run at 1150 ticks/s. Top speed on 12.5 V is about 2920 ticks/s, so the unused auto speed of 3200 is out of reach. check: real motor, gearing, wheel size and spinning mass (wheel numbers are defaults)"
     },
     {
-      "type": "crservo",
-      "name": "windMill",
+      "type": "motor",
+      "name": "transfer",
+      "motorType": "Gobilda192",
       "notes": "feeder"
     },
     {
@@ -87,6 +89,11 @@
         "heightPx": 480
       },
       "notes": "Logitech C920 (about 70° across, 78° corner to corner). check: where it is mounted (chassis or turret), its tilt, and its serial number from the Driver Hub. In TeamCode: mechanisms/Camera.java"
+    },
+    {
+      "type": "motor",
+      "name": "intakes",
+      "motorType": "Gobilda192"
     }
   ],
   "balls": {
@@ -95,7 +102,7 @@
     "intake": "intake",
     "intakeSide": "back",
     "intakeWidthIn": 12.0,
-    "feeder": "windMill",
+    "feeder": "transfer",
     "degreesPerBall": 90.0,
     "gate": "pusher",
     "gateOpenAbove": 0.5,
