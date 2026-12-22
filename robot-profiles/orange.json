@@ -46,6 +46,18 @@
       "notes": "feeder"
     },
     {
+      "type": "crservo",
+      "name": "left_intake_servo",
+      "maxDegreesPerSecond": 360.0,
+      "notes": "left intake: small wheel, runs with the intake motor (servo port 1). check: real wheel and servo speed"
+    },
+    {
+      "type": "crservo",
+      "name": "right_intake_servo",
+      "maxDegreesPerSecond": 360.0,
+      "notes": "right intake: small wheel, runs with the intake motor (servo port 0). Reversed in code so both wheels pull in. check: real wheel and servo speed"
+    },
+    {
       "type": "servo",
       "name": "pusher",
       "rangeDegrees": 270.0,
