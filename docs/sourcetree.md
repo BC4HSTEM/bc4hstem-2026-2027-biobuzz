@@ -51,3 +51,25 @@ A red check? Click **Details** to see why, fix it on the same branch, commit and
 
 ## 7. After the merge
 Double-click your robot's main, **Pull**, and start the next feature from step 2. Delete the old feature branch: right-click it → **Delete**.
+
+## Quest buttons: Quest Check and Ask Garrett
+On a [ShopTalk Quest](student-setup.md#7-on-a-quest-ask-garrett) task branch, two buttons under **Actions → Custom Actions**:
+
+- **Quest Check (Garrett)** builds the robot code and the simulator. Garrett then says where you are on your quest and the one thing to do next.
+- **Ask Garrett (coach)** asks what you're stuck on (leave it empty to be coached on your next step), then Garrett gives one hint. Ask the same thing again for a bigger hint.
+
+The answer appears in SourceTree's output window. The first run takes a minute or two while it builds.
+
+**Set up once per computer** (a mentor, about 2 minutes). SourceTree keeps custom actions in its own settings, not in the repo, so each computer needs them once:
+
+| | Mac | Windows |
+|---|---|---|
+| Open | **SourceTree → Settings → Custom Actions → Add** | **Tools → Options → Custom Actions → Add** |
+| Menu caption | `Quest Check (Garrett)` | `Quest Check (Garrett)` |
+| Script to run | `…/bc4hstem-2026-2027-biobuzz/tools/sourcetree/quest.sh` | `…\bc4hstem-2026-2027-biobuzz\tools\sourcetree\quest.cmd` |
+| Parameters | `$REPO` | `$REPO` |
+| Tick | **Show Full Output** | **Show Full Output** |
+
+Then **Add** a second one: caption `Ask Garrett (coach)`, script `coach.sh` (Mac) or `coach.cmd` (Windows), parameters `$REPO`, **Show Full Output** ticked. Leave **Run command silently** unticked for both.
+
+`$REPO` is the repository you have open, so one pair of actions works for every student's clone on the computer. Point the script at any clone's copy; they are all the same.
