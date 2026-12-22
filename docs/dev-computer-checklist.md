@@ -1,0 +1,63 @@
+# Dev computer checklist (mentors)
+
+Setting up a shared team computer for ShopTalk Quest: Quest Check, Ask Garrett, and each student's own GitHub
+login. Do **1** once per computer, **2** once per student per computer, then walk through **3** with a student.
+
+## 1. Each computer, once
+
+- [ ] **Android Studio** and **SourceTree** installed ([Student setup](student-setup.md), steps 2 to 4).
+- [ ] **Claude Code** installed (for Ask Garrett). Use the installer from claude.com/claude-code, or in a terminal:
+  - Mac: `curl -fsSL https://claude.ai/install.sh | bash`
+  - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
+- [ ] **Signed in with the team Claude account**: in a terminal run `claude`, then `/login`, then `/exit`. Check it
+  with `claude -p "say hi"`. Students never see or type this login.
+- [ ] **Linked to ShopTalk**: in the repo's Terminal, `./gradlew questLink`, then type the ShopTalk team code (the
+  one phones use to join). This is good for 120 days. The code never goes in a file or a slide.
+- [ ] **SourceTree buttons** added: [Quest buttons](sourcetree.md#quest-buttons-quest-check-and-ask-garrett).
+- [ ] In Android Studio, after a Gradle sync, the run menu shows **Quest Check (Garrett)** and **Ask Garrett (coach)**.
+
+## 2. Each student on a shared computer
+
+Give each student **their own clone** (their own copy of the repo folder), cloned with their own GitHub username.
+Then nothing has to be switched: a student opens their own folder, and their commits and pushes are theirs.
+Branches and half-finished work don't get mixed up either.
+
+- [ ] The student has a **GitHub account** and is in the **BC4HSTEM** organization with write access to the season repo.
+- [ ] On github.com (Settings → Emails) they tick **Keep my email addresses private** and copy their
+  `…@users.noreply.github.com` address. The repo is public, so their real email never goes in a commit.
+- [ ] **Clone** in SourceTree (**New… → Clone from URL**) with their username in the URL:
+  `https://THEIR-USERNAME@github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz`
+  into a folder of their own, for example `Documents/ftc/biobuzz-rae`. The username in the URL is what makes
+  git keep a separate login for each student on the same computer.
+- [ ] **Their name on commits**: in SourceTree, **Repository → Repository Settings → Advanced**, untick
+  **Use global user settings**, then set the name to their first name and the email to the noreply address. (Terminal,
+  inside their folder: `git config user.name "Rae"` and `git config user.email "…@users.noreply.github.com"`.)
+- [ ] **First push**: git asks them to sign in. On Windows a browser window opens; check that the **student** is
+  signed in to github.com there, not someone else. On a Mac, SourceTree asks for a password: use a **personal access
+  token** from their GitHub account (Settings → Developer settings), not their password. git remembers it per username.
+- [ ] Open their folder in Android Studio and let Gradle sync finish (several minutes the first time).
+- [ ] In ShopTalk the student has their own **PIN** (from a mentor, shown once), so "who's at the keyboard" is right.
+
+## 3. Test the whole quest loop (with a student)
+
+Note anything that looks wrong or confusing; that's what this run is for.
+
+1. [ ] **Mentor posts a quest** in ShopTalk (Quests → New) for the student's robot: a problem, **Done when**, and
+   one task with its file list.
+2. [ ] **Student signs in** with their PIN on the computer's ShopTalk page, opens the quest and **claims** the task.
+3. [ ] **Student makes the task branch** using the quest page's SourceTree steps. They untick **Local branch should
+   track remote branch**.
+4. [ ] **Quest Check**: Garrett names the student and the task, `[ok] On your task branch`, and `Next: start coding`.
+5. [ ] Change the task's file without committing: `Next: commit your 1 changed file`.
+6. [ ] Remove a `;` on purpose and run **Quest Check**: the compiler error comes first, then `Next: fix the first
+   compiler error`.
+7. [ ] **Ask Garrett** with an empty box, three times: the hints climb from a nudge to a pointer to a pattern, he
+   never writes the fixed code, and every answer ends with one `Next:` line.
+8. [ ] Fix it, commit with a PARTY message (`R(turret): …`) and push: `Next: push`, then `Next: test it against
+   Done when`.
+9. [ ] A mentor merges something into the robot's main: Quest Check says to merge it in.
+10. [ ] Two students claim tasks that list the same file: Quest Check shows the overlap and says to talk first.
+11. [ ] **Swap**: the second student opens **their own** folder on the same computer. Their commit shows their name
+    on GitHub.
+12. [ ] **Wi-Fi off**: Quest Check still checks the branch and builds, and says ShopTalk didn't answer.
+13. [ ] Also try a student's **self challenge** and a task branch on the other robot.
