@@ -45,6 +45,8 @@ The template is a helper, not a gate: nothing stops a commit. No template in the
 ## 6. Checks and review
 - **APK + simulator**: the robot app builds and the simulator compiles.
 - **PARTY commit messages**: never fails. A commit that won't show in the ShopTalk notebook gets a note under **Details**.
+- **Side quest check**: only on a pull request from a side quest branch (`…/self/…`) into a team branch. It passes once a mentor approves the side quest for the team in ShopTalk. Until then it's red and says how to propose it; your side quest branch is still yours to explore on.
+- On a quest, ShopTalk follows along: opening the pull request puts your task **In review**, and merging it marks it **Done**.
 - One reviewer approves (your bot lead or a mentor), then they merge.
 
 A red check? Click **Details** to see why, fix it on the same branch, commit and push again. The pull request updates itself.
