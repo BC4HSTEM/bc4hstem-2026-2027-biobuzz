@@ -1,12 +1,21 @@
 # Sends each push to ShopTalk's notebook:
 # - process-format commits (e.g. "R(intake): widen roller gap"), the dev side of each mechanism;
 # - robot profiles (robot-profiles/<robot>.json), for each robot's "Mechanism details".
+# And tells ShopTalk Quest what happens on quest branches (pushes, pull requests, reviews, robot checks), which
+# moves tasks along on the quest board, plus the Side quest check on pull requests from side quest branches.
 # Needs the repo variable SHOPTALK_URL and the secret SHOPTALK_INGEST_TOKEN; skips quietly without them.
 name: ShopTalk notebook
 
 on:
   push:
     branches: ['main', 'bots/**']
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize, closed]
+  pull_request_review:
+    types: [submitted]
+  workflow_run:
+    workflows: ['Robot checks']
+    types: [completed]
 
 permissions:
   contents: read
@@ -14,7 +23,7 @@ permissions:
 jobs:
   send-commits:
     runs-on: ubuntu-latest
-    if: ${{ vars.SHOPTALK_URL != '' }}
+    if: ${{ github.event_name == 'push' && vars.SHOPTALK_URL != '' }}
     env:
       SHOPTALK_URL: ${{ vars.SHOPTALK_URL }}
       SHOPTALK_INGEST_TOKEN: ${{ secrets.SHOPTALK_INGEST_TOKEN }}
@@ -48,3 +57,66 @@ jobs:
           curl -sS --fail-with-body -X POST "$SHOPTALK_URL/api/ingest/profiles" \
             -H "authorization: Bearer $SHOPTALK_INGEST_TOKEN" -H 'content-type: application/json' \
             --data-binary @profiles.json
+
+  quest-events:
+    # Never fails a build: if ShopTalk can't be reached, it only warns.
+    runs-on: ubuntu-latest
+    if: ${{ vars.SHOPTALK_URL != '' }}
+    env:
+      SHOPTALK_URL: ${{ vars.SHOPTALK_URL }}
+      SHOPTALK_INGEST_TOKEN: ${{ secrets.SHOPTALK_INGEST_TOKEN }}
+    steps:
+      - name: Tell the ShopTalk quest board
+        # Branch names come from the event file through jq, never pasted into the shell.
+        run: |
+          jq --arg kind "$GITHUB_EVENT_NAME" --arg repo "$GITHUB_REPOSITORY" '
+            if $kind == "push" then
+              if .deleted then empty else
+                {event: "push", branch: (.ref | sub("^refs/heads/"; "")), created: .created, commits: (.commits | length),
+                 login: .sender.login, url: .compare, sha: .after} end
+            elif $kind == "pull_request" then
+              if .action == "synchronize" then empty else
+                {event: "pr", action: .action, branch: .pull_request.head.ref, base: .pull_request.base.ref,
+                 merged: .pull_request.merged, number: .pull_request.number, login: .sender.login, url: .pull_request.html_url} end
+            elif $kind == "pull_request_review" then
+              {event: "review", state: (.review.state | ascii_downcase), branch: .pull_request.head.ref, base: .pull_request.base.ref,
+               number: .pull_request.number, login: .review.user.login, url: .review.html_url}
+            elif $kind == "workflow_run" then
+              {event: "checks", state: .workflow_run.conclusion, branch: .workflow_run.head_branch,
+               number: (.workflow_run.pull_requests[0].number // null), url: .workflow_run.html_url, sha: .workflow_run.head_sha}
+            else empty end
+            | . + {repo: $repo} | with_entries(select(.value != null))' "$GITHUB_EVENT_PATH" > event.json
+          if [ ! -s event.json ]; then echo "Nothing for the quest board."; exit 0; fi
+          jq -c 'del(.url)' event.json
+          if ! out=$(curl -sS --fail-with-body -X POST "$SHOPTALK_URL/api/ingest/github" \
+                -H "authorization: Bearer $SHOPTALK_INGEST_TOKEN" -H 'content-type: application/json' --data-binary @event.json); then
+            echo "::warning::ShopTalk didn't take the quest event: $out"; exit 0
+          fi
+          echo "$out" | jq -c .
+
+  side-quest:
+    # A pull request from a side quest branch into a team branch. Advisory: it shows red until a mentor approves the
+    # side quest for the team in ShopTalk, but branch protection doesn't require it.
+    name: Side quest check
+    runs-on: ubuntu-latest
+    if: >-
+      ${{ github.event_name == 'pull_request' && github.event.action != 'closed' && vars.SHOPTALK_URL != ''
+          && contains(github.head_ref, '/self/') && !contains(github.base_ref, '/self/') }}
+    env:
+      SHOPTALK_URL: ${{ vars.SHOPTALK_URL }}
+      SHOPTALK_INGEST_TOKEN: ${{ secrets.SHOPTALK_INGEST_TOKEN }}
+      HEAD_BRANCH: ${{ github.head_ref }}
+      BASE_BRANCH: ${{ github.base_ref }}
+    steps:
+      - name: Has a mentor approved this side quest for the team?
+        run: |
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" --arg base "$BASE_BRANCH" \
+            '{repo: $repo, branch: $branch, base: $base}' > ask.json
+          if ! out=$(curl -sS --fail-with-body -X POST "$SHOPTALK_URL/api/ingest/side-quest" \
+                -H "authorization: Bearer $SHOPTALK_INGEST_TOKEN" -H 'content-type: application/json' --data-binary @ask.json); then
+            echo "::warning::Couldn't ask ShopTalk about this side quest: $out"; exit 0
+          fi
+          msg=$(echo "$out" | jq -r .message)
+          if [ "$(echo "$out" | jq -r .allowed)" = true ]; then echo "$msg"; exit 0; fi
+          echo "::error title=Side quest not approved yet::$msg"
+          exit 1
