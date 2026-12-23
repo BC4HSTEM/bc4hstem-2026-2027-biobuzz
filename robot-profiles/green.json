@@ -41,7 +41,7 @@
     },
     {
       "type": "motor",
-      "name": "transfer",
+      "name": "transferMotor",
       "motorType": "Gobilda192",
       "notes": "feeder"
     },
@@ -64,7 +64,7 @@
     "intake": "intake",
     "intakeSide": "back",
     "intakeWidthIn": 12.0,
-    "feeder": "transfer",
+    "feeder": "turretMotor",
     "degreesPerBall": 90.0,
     "gate": "pusher",
     "gateOpenAbove": 0.5,
