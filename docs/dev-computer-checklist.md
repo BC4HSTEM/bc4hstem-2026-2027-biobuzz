@@ -84,4 +84,4 @@ Note anything that looks wrong or confusing; that's what this run is for.
 11. [ ] **Swap**: the second student opens **their own** folder on the same computer. Their commit shows their name
     on GitHub.
 12. [ ] **Wi-Fi off**: Garrett's check still checks the branch and builds, and says ShopTalk didn't answer.
-13. [ ] Also try a student's **self challenge** and a task branch on the other robot.
+13. [ ] Also try a student's **side quest** (a quest a mentor hasn't approved yet) and a task branch on the other robot.
