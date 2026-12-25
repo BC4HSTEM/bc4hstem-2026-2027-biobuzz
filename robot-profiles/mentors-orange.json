@@ -60,6 +60,10 @@
     "intake": "intake",
     "intakeSide": "back",
     "intakeWidthIn": 12.0,
+    "intakeWheels": {
+      "left": "left_intake_servo",
+      "right": "right_intake_servo"
+    },
     "feeder": "windMill",
     "degreesPerBall": 90.0,
     "launcher": "launcher",
