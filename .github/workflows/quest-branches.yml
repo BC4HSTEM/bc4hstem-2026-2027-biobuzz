@@ -1,5 +1,8 @@
 # Makes the quest branch for each open team challenge in ShopTalk Quest, from its robot's main
 # (e.g. bots/mentors/orange/quest/intake-wheels from bots/mentors/orange/main), so nobody has to do it by hand.
+# Then keeps each quest branch up to date: it merges the robot's main in when that merges cleanly. Task branches
+# catch up from their quest branch (Garrett's quest check says when), so they get main's new work and teammates'
+# finished tasks from one place. When the merge would conflict it changes nothing and warns, for a mentor.
 # Asks ShopTalk which branches it needs (GET /api/ingest/quest-branches) and makes only the missing ones.
 # Needs the repo variable SHOPTALK_URL and the secret SHOPTALK_INGEST_TOKEN; skips quietly without them.
 # Scheduled workflows run from the default branch (main), so this file must be on main.
@@ -26,7 +29,7 @@ jobs:
       SHOPTALK_INGEST_TOKEN: ${{ secrets.SHOPTALK_INGEST_TOKEN }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Make missing quest branches
+      - name: Make missing quest branches, then bring main into each
         run: |
           curl -sS --fail-with-body "$SHOPTALK_URL/api/ingest/quest-branches" \
             -H "authorization: Bearer $SHOPTALK_INGEST_TOKEN" > wanted.json
@@ -35,11 +38,24 @@ jobs:
             case "$branch" in bots/*/quest/*) ;; *) echo "Skipping $branch: not a quest branch."; continue ;; esac
             if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --silent 2>/dev/null; then
               echo "Already there: $branch"
+            else
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base" -q .object.sha 2>/dev/null || true)
+              if [ -z "$sha" ]; then echo "::warning::No base branch $base for $branch"; continue; fi
+              gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" --silent
+              echo "Made $branch from $base at ${sha:0:7}"
+              echo "- Made \`$branch\` from \`$base\` at ${sha:0:7}" >> "$GITHUB_STEP_SUMMARY"
               continue
             fi
-            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base" -q .object.sha 2>/dev/null || true)
-            if [ -z "$sha" ]; then echo "::warning::No base branch $base for $branch"; continue; fi
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" --silent
-            echo "Made $branch from $base at ${sha:0:7}"
-            echo "- Made \`$branch\` from \`$base\` at ${sha:0:7}" >> "$GITHUB_STEP_SUMMARY"
+            # Bring main's new work into the quest branch (GitHub's merge API: 201 merged, 204 nothing new, 409 conflict).
+            code=$(gh api -X POST "repos/$GITHUB_REPOSITORY/merges" -f base="$branch" -f head="$base" \
+                     -f commit_message="Sync $base into $branch: keep the quest branch up to date" \
+                     --include --silent 2>/dev/null | sed -n '1s/^HTTP[^ ]* \([0-9]*\).*/\1/p' || true)
+            case "$code" in
+              201) echo "Brought $base into $branch"
+                   echo "- Brought \`$base\` into \`$branch\`" >> "$GITHUB_STEP_SUMMARY" ;;
+              204) echo "Up to date: $branch" ;;
+              409) echo "::warning::$branch and $base change the same lines, so main was not merged in. A mentor merges by hand: git switch $branch && git merge origin/$base"
+                   echo "- **Conflict:** \`$base\` into \`$branch\` needs a mentor (git switch $branch && git merge origin/$base)" >> "$GITHUB_STEP_SUMMARY" ;;
+              *)   echo "::warning::Could not merge $base into $branch (GitHub answered ${code:-nothing})" ;;
+            esac
           done

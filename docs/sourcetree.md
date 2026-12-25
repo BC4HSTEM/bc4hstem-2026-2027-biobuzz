@@ -38,7 +38,8 @@ The template is a helper, not a gate: nothing stops a commit. No template in the
 
 ## 5. Open a pull request
 1. Click **Create Pull Request** in SourceTree, or open the repo on GitHub and click **Compare & pull request** on the yellow banner.
-2. **Base** must be your robot's main (`bots/green/main`), not `main`.
+2. **Base** must be your robot's main (`bots/green/main`), not `main`. On a quest task, the base is the quest branch
+   instead (`bots/green/quest/<quest>`): the quest page in ShopTalk shows it.
 3. Title: your PARTY first line. Description: what you tested and how.
 4. Click **Create pull request**.
 
@@ -47,6 +48,7 @@ The template is a helper, not a gate: nothing stops a commit. No template in the
 - **PARTY commit messages**: never fails. A commit that won't show in the ShopTalk notebook gets a note under **Details**.
 - **Side quest check**: only on a pull request from a side quest branch (`…/self/…`) into a team branch. It passes once a mentor approves the side quest for the team in ShopTalk. Until then it's red and says how to propose it; your side quest branch is still yours to explore on.
 - On a quest, ShopTalk follows along: opening the pull request puts your task **In review**, and merging it marks it **Done**.
+- On a quest, new work comes from the quest branch: teammates' finished tasks, plus your robot's main, which GitHub merges into the quest branch every 15 minutes. Garrett's quest check tells you when to merge the quest branch into your task.
 - One reviewer approves (your bot lead or a mentor), then they merge.
 
 A red check? Click **Details** to see why, fix it on the same branch, commit and push again. The pull request updates itself.
