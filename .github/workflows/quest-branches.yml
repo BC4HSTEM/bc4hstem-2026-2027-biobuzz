@@ -1,0 +1,45 @@
+# Makes the quest branch for each open team challenge in ShopTalk Quest, from its robot's main
+# (e.g. bots/mentors/orange/quest/intake-wheels from bots/mentors/orange/main), so nobody has to do it by hand.
+# Asks ShopTalk which branches it needs (GET /api/ingest/quest-branches) and makes only the missing ones.
+# Needs the repo variable SHOPTALK_URL and the secret SHOPTALK_INGEST_TOKEN; skips quietly without them.
+# Scheduled workflows run from the default branch (main), so this file must be on main.
+name: Quest branches
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quest-branches
+  cancel-in-progress: false
+
+jobs:
+  make-branches:
+    runs-on: ubuntu-latest
+    if: ${{ vars.SHOPTALK_URL != '' }}
+    env:
+      SHOPTALK_URL: ${{ vars.SHOPTALK_URL }}
+      SHOPTALK_INGEST_TOKEN: ${{ secrets.SHOPTALK_INGEST_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Make missing quest branches
+        run: |
+          curl -sS --fail-with-body "$SHOPTALK_URL/api/ingest/quest-branches" \
+            -H "authorization: Bearer $SHOPTALK_INGEST_TOKEN" > wanted.json
+          jq -r '.branches[] | "\(.branch) \(.base)"' wanted.json | while read -r branch base; do
+            # Only quest branches, never a main or anything outside bots/.
+            case "$branch" in bots/*/quest/*) ;; *) echo "Skipping $branch: not a quest branch."; continue ;; esac
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --silent 2>/dev/null; then
+              echo "Already there: $branch"
+              continue
+            fi
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base" -q .object.sha 2>/dev/null || true)
+            if [ -z "$sha" ]; then echo "::warning::No base branch $base for $branch"; continue; fi
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" --silent
+            echo "Made $branch from $base at ${sha:0:7}"
+            echo "- Made \`$branch\` from \`$base\` at ${sha:0:7}" >> "$GITHUB_STEP_SUMMARY"
+          done
