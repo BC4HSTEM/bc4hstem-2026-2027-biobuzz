@@ -66,6 +66,33 @@ The season repo is public, so anyone can read it, but only organization members 
    access to `bc4hstem-2026-2027-biobuzz`.
 2. The invite email arrives in the team inbox. Open it in the private window **signed in as the student**, and accept.
 
+### Approve the sign-in apps for BC4HSTEM (once for the organization)
+
+When a student pushes, GitHub sign-in goes through an app: **Sourcetree for Windows** in SourceTree, or **Git
+Credential Manager** from the terminal and Android Studio. BC4HSTEM limits which apps may use its repositories.
+Until an owner approves an app, every push through it is refused with a 403 that names the student, even though
+they have write access:
+
+```
+remote: Permission to BC4HSTEM/bc4hstem-2026-2027-biobuzz.git denied to rae-bc4h.
+```
+
+Check it once, before the first student's first push:
+
+1. An owner opens github.com/organizations/BC4HSTEM/settings/oauth_application_policy
+   (**BC4HSTEM → Settings → Third-party access → OAuth application policy**).
+2. If it says access restrictions are on, look at the list of apps:
+   - **Sourcetree** or **Git Credential Manager** shows **Pending**: click **Review → Grant access**.
+   - Not listed at all: someone has to ask first. Signed in as the student (or any member) on github.com, go to
+     **Settings → Applications → Authorized OAuth Apps**, open **Sourcetree** (or **Git Credential Manager**),
+     and under **Organization access** click **Request** next to BC4HSTEM. Then the owner grants it as above.
+     An app only appears there after someone has signed in with it once, so do one push first; it fails, and then
+     the app can be requested.
+3. Push again. No new sign-in is needed.
+
+An approval covers everyone in the organization, so this is only needed again if the team starts using another
+Git tool.
+
 ---
 
 ## 2. Prepare the laptop
@@ -207,6 +234,15 @@ git config user.email "12345678+rae-bc4h@users.noreply.github.com"
 The first time they push, a browser opens to sign in to GitHub. Make sure the **student** is the one signed in to
 github.com there, not you or another student.
 
+**The push says 403?** In SourceTree click **Show Full Output** and find the line `denied to …`:
+- **Denied to someone else:** the laptop signed in as another account. Put the student's username in the clone
+  address (**Repository → Repository Settings → Remotes → origin → Edit**:
+  `https://rae-bc4h@github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz.git`), check **Tools → Options →
+  Authentication** lists the student's GitHub account, and push again, signing in as the student.
+- **Denied to the student themselves:** the organization hasn't approved the sign-in app yet:
+  [Approve the sign-in apps](#approve-the-sign-in-apps-for-bc4hstem-once-for-the-organization). If it's approved,
+  check their email is verified (github.com **Settings → Emails**; the link is in the team Gmail).
+
 ---
 
 ## 5. Check Garrett and the whole loop
@@ -221,6 +257,7 @@ github.com there, not you or another student.
 | Claude isn't signed in | In PowerShell: `claude`, then `/login`. |
 | Claude Code is too old | In PowerShell: `claude update`. |
 | "This computer isn't linked to ShopTalk yet" | Run [questLink](#link-the-laptop-to-shoptalk-questlink). |
+| (In SourceTree, not Garrett) a push fails with 403 | See [The push says 403?](#open-it) above. |
 | Anything else, or the window doesn't open | Look in `lab\simulation\build\lab\garrett.log` in the student's folder, and send it to a mentor who codes. |
 
 **Check my quest** and `.\gradlew quest` still work without Claude Code: they just can't chat or give hints.
@@ -246,6 +283,7 @@ Print it, or copy it into the student's notebook page.
 - [ ] Email private on GitHub; noreply address copied
 - [ ] Password and recovery codes in the mentors' password manager
 - [ ] Invited to BC4HSTEM, invite accepted as the student
+- [ ] Sourcetree and Git Credential Manager approved for BC4HSTEM (once for the organization)
 - [ ] Laptop: Git, Android Studio, SourceTree installed
 - [ ] Claude Code: `where.exe claude` finds it, `claude -p "say hi"` answers (team account)
 - [ ] Laptop joined ShopTalk in the browser (team code)
