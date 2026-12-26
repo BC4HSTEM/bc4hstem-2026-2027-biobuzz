@@ -20,8 +20,8 @@ public class Launcher {
     }
     private DcMotorEx launcher = null;
 
-    public static int LAUNCHER_TARGET_VELOCITY = 1150;
-    public static int LAUNCHER_MIN_VELOCITY = 1100;
+    public static int LAUNCHER_TARGET_VELOCITY = 1700;
+    public static int LAUNCHER_MIN_VELOCITY = 1600;
     public static int LAUNCHER_AUTO_TARGET_VELOCITY = 3200;
     public static int LAUNCHER_AUTO_MIN_VELOCITY = 3150;
     // false = TeleOp speeds, true = auto speeds (see setAutoVelocity). The speeds are read from the

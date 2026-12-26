@@ -24,6 +24,6 @@ dependencies {
     implementation 'com.pedropathing:tuning:1.0.3'          // Pedro tuning OpModes
     implementation 'com.pedropathing.ivy:pedro:1.1.1'       // Ivy command scheduler
     implementation 'com.acmerobotics.dashboard:dashboard:0.6.0'  // FTC Dashboard  -> http://192.168.43.1:8080/dash
-    implementation 'com.bylazar:fullpanels:1.0.20'          // Panels           -> http://192.168.43.1:8001
+    //implementation 'com.bylazar:fullpanels:1.0.20'          // Panels           -> http://192.168.43.1:8001
 }
 
