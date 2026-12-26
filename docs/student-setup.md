@@ -4,6 +4,7 @@ About 45 minutes the first time, mostly downloads. Do it on Wi‑Fi. Ask a mento
 
 ## 1. Accounts
 - A **GitHub** account. Send your username to a mentor so you're added to BC4HSTEM.
+- On a shared team computer you get your **own copy of the code** with your own GitHub login. A mentor sets it up: [Dev computer checklist](dev-computer-checklist.md#2-each-student-on-a-shared-computer).
 
 ## 2. Install
 | Tool | Get it from | Notes |
@@ -42,6 +43,17 @@ Other entries in the run menu:
 ## 6. Make your first change
 Follow [SourceTree: branch, commit, pull request](sourcetree.md).
 
+## 7. On a quest: ask Garrett
+When you're working on a [ShopTalk Quest](https://ftc-shoptalk.ftc14169alpha.workers.dev/quests) task, pick **Garrett** in the run menu and click ▶ (or run `./gradlew garrett` in the Terminal).
+Garrett the Carrot, the team mascot, opens in his own window and checks your quest by himself: he builds the robot code and the simulator, tells you which task you're on, and checks your branch, commits and builds. If the code doesn't build, he shows the compiler's first error. He gives you **one next step** and ends with the quest's **Done when**. Click **Check my quest** to check again after a change. Details: [the Garrett window](../lab/docs/quest.md#the-garrett-window-gradlew-garrett).
+
+Stuck? Click **I'm stuck: give me a hint**, or type a question in the box at the bottom, like "why does the turret spin the other way?". Garrett reads your code and gives **one hint**. Say what you tried and ask again for a bigger hint (3 at most), then ask a mentor. He never writes your code or changes a file; you type every change. Nothing is saved when you close the window.
+
+Without the window, in the Terminal: `./gradlew quest` checks, and `./gradlew coach -Pask="your question"` gives one hint. To chat in the Terminal instead, run `tools/garrett.sh` (Mac) or `tools\garrett` (Windows) and chat with Garrett. He can read your code and run the quest check, but he can't change a file. Type `/exit` when you're done. Chats are saved on this computer's login, so another student could reopen one: keep them about the robot.
+
+Once per computer, a mentor links it to ShopTalk: in the Terminal, `./gradlew questLink`, then types the team code.
+For the coach, the computer also needs Claude Code installed and signed in with the team account.
+
 ## When something goes wrong
 | You see | Do this |
 |---|---|
@@ -52,4 +64,9 @@ Follow [SourceTree: branch, commit, pull request](sourcetree.md).
 | The commit box is empty, no PARTY template (Mac) | Nothing stops the commit; type the message. To get the template back: Gradle sync once, then close and reopen SourceTree. Still empty? Click **Terminal** in SourceTree and run `git config commit.template "$(pwd)/docs/party-commit.txt"`. |
 | The commit box is always empty (Windows) | SourceTree for Windows never fills in the template, even when git has it. Click **Terminal** in SourceTree and run `clip < docs/party-commit.txt`, then click in the commit box and press Ctrl+V. After one PARTY commit on this computer, the **clock** button by the commit box lists it: pick it and change the words. (Just checking git has it? `GIT_EDITOR='cat "$1"; false #' git commit --allow-empty` prints the template and commits nothing.) |
 | "PARTY tips" when you commit | Your commit is saved. The tips say how to make it show in the ShopTalk notebook next time, for example `R(intake): widen roller gap`. |
+| Garrett says "This computer isn't linked to ShopTalk yet" | Ask a mentor to run `./gradlew questLink` once on this computer. He still checks your branch and builds without it. |
+| The SourceTree buttons say "Not logged in" but `./gradlew coach` in the Terminal works | Quit SourceTree and open it again from the Dock or Start menu, not from a terminal. |
+| No **Quest Check** or **Ask Garrett** under Actions → Custom Actions | A mentor adds them once per computer: [Quest buttons](sourcetree.md#quest-buttons-quest-check-and-ask-garrett). |
+| Garrett says "The coach isn't set up on this computer yet", or that Claude isn't signed in | Ask a mentor to install Claude Code and sign in with the team account. **Check my quest** and `./gradlew quest` still work. |
+| The Garrett window doesn't open | Ask a mentor: what went wrong is in `lab/simulation/build/quest/garrett.log`. `./gradlew quest` still works in the Terminal. |
 | The simulator says an OpMode isn't supported | **Simulator Compatibility Report** in the run menu lists what runs and why. |

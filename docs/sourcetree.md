@@ -38,16 +38,42 @@ The template is a helper, not a gate: nothing stops a commit. No template in the
 
 ## 5. Open a pull request
 1. Click **Create Pull Request** in SourceTree, or open the repo on GitHub and click **Compare & pull request** on the yellow banner.
-2. **Base** must be your robot's main (`bots/green/main`), not `main`.
+2. **Base** must be your robot's main (`bots/green/main`), not `main`. On a quest task, the base is the quest branch
+   instead (`bots/green/quest/<quest>`): the quest page in ShopTalk shows it.
 3. Title: your PARTY first line. Description: what you tested and how.
 4. Click **Create pull request**.
 
 ## 6. Checks and review
 - **APK + simulator**: the robot app builds and the simulator compiles.
 - **PARTY commit messages**: never fails. A commit that won't show in the ShopTalk notebook gets a note under **Details**.
+- **Side quest check**: only on a pull request from a side quest branch (`…/self/…`) into a team branch. It passes once a mentor approves the side quest for the team in ShopTalk. Until then it's red and says how to propose it; your side quest branch is still yours to explore on.
+- On a quest, ShopTalk follows along: opening the pull request puts your task **In review**, and merging it marks it **Done**.
+- On a quest, new work comes from the quest branch: teammates' finished tasks, plus your robot's main, which GitHub merges into the quest branch every 15 minutes. Garrett's quest check tells you when to merge the quest branch into your task.
 - One reviewer approves (your bot lead or a mentor), then they merge.
 
 A red check? Click **Details** to see why, fix it on the same branch, commit and push again. The pull request updates itself.
 
 ## 7. After the merge
 Double-click your robot's main, **Pull**, and start the next feature from step 2. Delete the old feature branch: right-click it → **Delete**.
+
+## Quest buttons: Quest Check and Ask Garrett
+On a [ShopTalk Quest](student-setup.md#7-on-a-quest-ask-garrett) task branch, two buttons under **Actions → Custom Actions**:
+
+- **Quest Check (Garrett)** builds the robot code and the simulator. Garrett then says where you are on your quest and the one thing to do next.
+- **Ask Garrett (coach)** asks what you're stuck on (leave it empty to be coached on your next step), then Garrett gives one hint. Ask the same thing again for a bigger hint.
+
+The answer appears in SourceTree's output window. The first run takes a minute or two while it builds.
+
+**Set up once per computer** (a mentor, about 2 minutes). SourceTree keeps custom actions in its own settings, not in the repo, so each computer needs them once:
+
+| | Mac | Windows |
+|---|---|---|
+| Open | **SourceTree → Settings → Custom Actions → Add** | **Tools → Options → Custom Actions → Add** |
+| Menu caption | `Quest Check (Garrett)` | `Quest Check (Garrett)` |
+| Script to run | `…/bc4hstem-2026-2027-biobuzz/tools/sourcetree/quest.sh` | `…\bc4hstem-2026-2027-biobuzz\tools\sourcetree\quest.cmd` |
+| Parameters | `$REPO` | `$REPO` |
+| Tick | **Show Full Output** | **Show Full Output** |
+
+Then **Add** a second one: caption `Ask Garrett (coach)`, script `coach.sh` (Mac) or `coach.cmd` (Windows), parameters `$REPO`, **Show Full Output** ticked. Leave **Run command silently** unticked for both.
+
+`$REPO` is the repository you have open, so one pair of actions works for every student's clone on the computer. Point the script at any clone's copy; they are all the same.
