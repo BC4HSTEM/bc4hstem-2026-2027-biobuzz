@@ -3,14 +3,19 @@
 Setting up a shared team computer for ShopTalk Quest: the Garrett window, the SourceTree quest buttons, and each
 student's own GitHub login. Do **1** once per computer, **2** once per student per computer, then walk through **3** with a student.
 
+New student? Start with [Onboarding a dev student](onboarding-dev-student.md): it goes through their GitHub account,
+the laptop, ShopTalk and their first quest in order, and comes back here for the details.
+
 ## 1. Each computer, once
 
 - [ ] **Android Studio** and **SourceTree** installed ([Student setup](student-setup.md), steps 2 to 4).
 - [ ] **Claude Code** installed (for Garrett's hints and chat). Use the installer from claude.com/claude-code, or in a terminal:
   - Mac: `curl -fsSL https://claude.ai/install.sh | bash`
   - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
+- [ ] **On PATH**: in a *new* terminal, `where.exe claude` (Windows PowerShell; plain `where` means something else
+  there) or `which claude` (Mac) prints where it is, and `claude --version` prints a version.
 - [ ] **Signed in with the team Claude account**: in a terminal run `claude`, then `/login`, then `/exit`. Check it
-  with `claude -p "say hi"`. Students never see or type this login.
+  with `claude -p "say hi"`. Students never see or type this login. Restart Android Studio afterwards.
 - [ ] **Linked to ShopTalk**: in the repo's Terminal, `./gradlew questLink`, then type the ShopTalk team code (the
   one phones use to join). This is good for 120 days. The code never goes in a file or a slide.
 - [ ] **SourceTree buttons** added: [Quest buttons](sourcetree.md#quest-buttons-quest-check-and-ask-garrett).
@@ -37,7 +42,8 @@ Branches and half-finished work don't get mixed up either.
   signed in to github.com there, not someone else. On a Mac, SourceTree asks for a password: use a **personal access
   token** from their GitHub account (Settings → Developer settings), not their password. git remembers it per username.
 - [ ] Open their folder in Android Studio and let Gradle sync finish (several minutes the first time).
-- [ ] In ShopTalk the student has their own **PIN** (from a mentor, shown once), so "who's at the keyboard" is right.
+- [ ] In ShopTalk the student is on the roster with their **GitHub username** (Team roster → Add GitHub username), and
+  has signed in once with the team's **starting PIN** and chosen **their own PIN** (the roster says "Has their own PIN").
 
 ### A student without a GitHub account
 
