@@ -45,7 +45,18 @@
     },
     {
       "type": "servo",
-      "name": "pusher"
+      "name": "pusher",
+      "rangeDegrees": 270.0,
+      "secondsPer60Degrees": 0.14
+    },
+    {
+      "type": "led",
+      "name": "leds",
+      "led": {
+        "color1": "#ff8a3d",
+        "color2": "#3ddc97",
+        "defaultPattern": "CP1_2_COLOR_WAVES"
+      }
     },
     {
       "type": "turret",

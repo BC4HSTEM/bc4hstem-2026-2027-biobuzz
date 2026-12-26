@@ -1,0 +1,74 @@
+{
+  "$schema": "../lab/profiles/robot-profile.schema.json",
+  "id": "mentors-orange",
+  "name": "Mentor Orange Bot",
+  "color": "#c96a2b",
+  "season": "2026-2027 BioBuzz",
+  "notes": "The mentors' copy of the orange bot: the starter bot (two-wheel tank drive, no odometry pods) in the mechanisms architecture. Hardware names match BioBuzzStarterbotTeleop. Values marked 'check' are guesses: confirm them on the real robot.",
+  "drivetrain": {
+    "type": "tank",
+    "motorType": "Gobilda192",
+    "motors": {
+      "left": "backLeft",
+      "right": "backRight"
+    },
+    "wheelDiameterIn": 3.78,
+    "trackWidthIn": 16.0,
+    "reversedMotor": "right"
+  },
+  "localizer": {
+    "type": "driveEncoders"
+  },
+  "mechanisms": [
+    {
+      "type": "motor",
+      "name": "intake",
+      "motorType": "Gobilda192",
+      "notes": "check: real intake motor"
+    },
+    {
+      "type": "crservo",
+      "name": "left_intake_servo",
+      "notes": "intake, runs with the intake motor"
+    },
+    {
+      "type": "crservo",
+      "name": "right_intake_servo",
+      "notes": "intake, reversed in TeamCode"
+    },
+    {
+      "type": "flywheel",
+      "name": "launcher",
+      "motorType": "RevUltraPlanetaryOneToOne",
+      "flywheel": {
+        "gearRatio": 1.0,
+        "wheelDiameterMm": 96.0,
+        "wheelMassG": 150.0,
+        "ballMassG": 75.0
+      },
+      "notes": "1250 ticks/s (starter bot), PIDF 40/0/0/12.5. check: real motor, wheel size and mass"
+    },
+    {
+      "type": "crservo",
+      "name": "windMill",
+      "notes": "feeder"
+    }
+  ],
+  "balls": {
+    "capacity": 4,
+    "preload": 4,
+    "intake": "intake",
+    "intakeSide": "back",
+    "intakeWidthIn": 12.0,
+    "intakeWheels": {
+      "left": "left_intake_servo",
+      "right": "right_intake_servo"
+    },
+    "feeder": "windMill",
+    "degreesPerBall": 90.0,
+    "launcher": "launcher",
+    "launchSide": "front",
+    "launchAngleDeg": 45.0,
+    "launchHeightIn": 12.0
+  }
+}
