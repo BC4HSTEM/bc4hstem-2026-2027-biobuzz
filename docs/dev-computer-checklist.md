@@ -38,6 +38,9 @@ Branches and half-finished work don't get mixed up either.
 - [ ] **Their name on commits**: in SourceTree, **Repository → Repository Settings → Advanced**, untick
   **Use global user settings**, then set the name to their first name and the email to the noreply address. (Terminal,
   inside their folder: `git config user.name "Rae"` and `git config user.email "…@users.noreply.github.com"`.)
+- [ ] **The sign-in apps are approved for BC4HSTEM** (once for the organization): **Sourcetree** and **Git
+  Credential Manager** under BC4HSTEM → Settings → Third-party access. Without it, pushes fail with a 403
+  "denied to" the student's own username. Steps: [Approve the sign-in apps](onboarding-dev-student.md#approve-the-sign-in-apps-for-bc4hstem-once-for-the-organization).
 - [ ] **First push**: git asks them to sign in. On Windows a browser window opens; check that the **student** is
   signed in to github.com there, not someone else. On a Mac, SourceTree asks for a password: use a **personal access
   token** from their GitHub account (Settings → Developer settings), not their password. git remembers it per username.
