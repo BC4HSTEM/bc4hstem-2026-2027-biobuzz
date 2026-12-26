@@ -4,7 +4,8 @@ About 45 minutes the first time, mostly downloads. Do it on Wi‑Fi. Ask a mento
 
 ## 1. Accounts
 - A **GitHub** account. Send your username to a mentor so you're added to BC4HSTEM.
-- On a shared team computer you get your **own copy of the code** with your own GitHub login. A mentor sets it up: [Dev computer checklist](dev-computer-checklist.md#2-each-student-on-a-shared-computer).
+- On a shared team computer you get your **own copy of the code** with your own GitHub login. A mentor sets it up: [Onboarding a dev student](onboarding-dev-student.md).
+- In **ShopTalk**, sign in by tapping your name. The first time, type the team's starting PIN from a mentor, then choose your own 6-digit PIN. Don't share it.
 
 ## 2. Install
 | Tool | Get it from | Notes |
@@ -68,5 +69,6 @@ For the coach, the computer also needs Claude Code installed and signed in with 
 | The SourceTree buttons say "Not logged in" but `./gradlew coach` in the Terminal works | Quit SourceTree and open it again from the Dock or Start menu, not from a terminal. |
 | No **Quest Check** or **Ask Garrett** under Actions → Custom Actions | A mentor adds them once per computer: [Quest buttons](sourcetree.md#quest-buttons-quest-check-and-ask-garrett). |
 | Garrett says "The coach isn't set up on this computer yet", or that Claude isn't signed in | Ask a mentor to install Claude Code and sign in with the team account. **Check my quest** and `./gradlew quest` still work. |
-| The Garrett window doesn't open | Ask a mentor: what went wrong is in `lab/simulation/build/quest/garrett.log`. `./gradlew quest` still works in the Terminal. |
+| Garrett says his connection closed, or that Claude Code isn't installed or can't be found | Ask a mentor: [Claude Code: installed, on PATH, signed in](onboarding-dev-student.md#claude-code-installed-on-path-signed-in). **Check my quest** still works. |
+| The Garrett window doesn't open | Ask a mentor: what went wrong is in `lab/simulation/build/lab/garrett.log`. `./gradlew quest` still works in the Terminal. |
 | The simulator says an OpMode isn't supported | **Simulator Compatibility Report** in the run menu lists what runs and why. |
