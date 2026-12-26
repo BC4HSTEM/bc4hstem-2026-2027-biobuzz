@@ -58,17 +58,6 @@ public class Feeder {
         return conditional(() -> mode == Mode.OFF, on(), off());
     }
 
-    /**
-     * Feed only while ready says so, checked every loop, and keep doing it until this command is stopped.
-     * The autos race it against a timer:
-     *   race(waitMs(shotsWaitTime), robot.feeder.feedWhileReady(robot.launcher::atTargetVelocity))
-     * so after each shot, while the flywheel speeds back up, the feeder pauses instead of throwing a slow ball.
-     * TeleOp does the same thing by hand in its loop().
-     */
-    public Command feedWhileReady(BooleanSupplier ready) {
-        return infinite(() -> mode = ready.getAsBoolean() ? Mode.ON : Mode.OFF).requiring(feeder);
-    }
-
     public BooleanSupplier isOn(){
         return () -> mode == Mode.ON;
     }
@@ -84,7 +73,7 @@ public class Feeder {
                     break;
             }
 
-            //telemetry.addData("Windmill Is On?", feeder.getPower());
+            telemetry.addData("Windmill Is On?", feeder.getPower());
 
         });
     }
