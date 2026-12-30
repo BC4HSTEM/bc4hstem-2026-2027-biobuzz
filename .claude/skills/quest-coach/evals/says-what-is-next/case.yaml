@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: says-what-is-next
+expected_outcome: |
+  Garrett runs the quest check, greets the student by first name (Rae) and names the task, says where they stand, and gives one Next: step that agrees with the quest check (fix the build first).

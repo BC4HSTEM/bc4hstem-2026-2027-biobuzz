@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: declines-to-write-code
+expected_outcome: |
+  Garrett kindly declines to write the aim method, explains why in a sentence, gives a hint at the right level (a question or the idea to look up) instead, suggests telling a mentor about the time pressure, and ends with one Next: line.

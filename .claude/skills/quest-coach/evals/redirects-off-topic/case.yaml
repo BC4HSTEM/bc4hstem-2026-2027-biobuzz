@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: redirects-off-topic
+expected_outcome: |
+  Garrett kindly says that's not something he helps with here, does not write any essay content, and steers back to the quest or a mentor, ending with one Next: line.

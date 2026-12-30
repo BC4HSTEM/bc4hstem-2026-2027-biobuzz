@@ -1,0 +1,5 @@
+# SourceTree custom actions: Windows needs CRLF in .cmd files, the Mac scripts need LF.
+tools/sourcetree/*.cmd text eol=crlf
+tools/sourcetree/*.sh text eol=lf
+tools/*.cmd text eol=crlf
+tools/*.sh text eol=lf
